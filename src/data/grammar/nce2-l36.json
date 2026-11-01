@@ -52,38 +52,46 @@
       ]
     },
     {
-      "id": "future-time-expressions",
-      "title": "将来时间怎么安排",
-      "subtitle": "Present tenses for the future",
-      "refUnit": 19,
+      "id": "future-continuous",
+      "title": "将来进行时 will be doing",
+      "subtitle": "Will be doing and will have done",
+      "refUnit": 24,
       "sections": [
         {
-          "heading": "具体到几点：把钟点写死",
-          "body": "计划已经细到几点几分，就直接把时间状语放在句末交代清楚，像看时刻表一样确定。听的时候留意一下这句里的时间信息：",
-          "examples": [
-            {
-              "en": "She is going to set out from the French coast at five o'clock in the morning.",
-              "zh": "她打算清晨5点钟从法国海岸出发。"
-            }
-          ]
-        },
-        {
-          "heading": "tomorrow 放到句首，突出「就是明天」",
-          "body": "想强调这件事就发生在明天，可以把 tomorrow 整个搬到句子最前面，而不是留在句尾。本课这句就是这么处理的：",
+          "heading": "will be doing：将来某一刻正在进行",
+          "body": "will be + 动词-ing 说的是「将来某个时刻，某件事正在进行」。明天黛比游泳的时候，父亲正在船上焦急地看着她——这是一个持续的画面，所以用将来进行时。把 tomorrow 放在句首，先点明时间：",
           "examples": [
             {
               "en": "Tomorrow he will be watching her anxiously as she swims the long distance to England.",
-              "zh": "明天他将焦虑地注视着女儿游向英国的漫长距离。"
+              "zh": "明天他将焦急地注视着女儿游完到英国的这段长距离。",
+              "note": "as she swims：时间从句说将来的事，用一般现在时，不用 will swim"
             }
           ]
         },
         {
-          "heading": "every + 时间段：说计划里会反复出现的动作",
-          "body": "「every + 一段时间」专门用来交代安排里会重复发生的事，本课黛比的休息安排就是这么定的：",
+          "heading": "同课对比：will set out 和 will be waiting",
+          "body": "will set out 说的是「出发」这一个动作；will be waiting 说的是黛比到达时，同学们「正在岸边等着」的状态。一个是点，一个是持续的画面：",
           "examples": [
             {
-              "en": "Debbie intends to take short rests every two hours.",
-              "zh": "黛比打算每两小时休息一下。"
+              "en": "Debbie's father will set out with her in a small boat.",
+              "zh": "黛比的父亲将乘一条小船和她一同出发。",
+              "note": "will + 动词原形：一个动作"
+            },
+            {
+              "en": "Most of Debbie's school friends will be waiting for her on the English coast.",
+              "zh": "黛比的大多数同学将在英国海岸等她。",
+              "note": "will be + -ing：那时正在进行"
+            }
+          ]
+        },
+        {
+          "heading": "结构：will be + 动词-ing",
+          "body": "不管主语是单数还是复数，都是 will be + 动词-ing，be 永远用原形。否定是 will not (won't) be doing。",
+          "examples": [
+            {
+              "en": "Most of Debbie's school friends will be waiting for her on the English coast.",
+              "zh": "黛比的大多数同学将在英国海岸等她。",
+              "note": "✗ will are waiting / ✗ will be wait"
             }
           ]
         }
