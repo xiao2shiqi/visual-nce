@@ -20,6 +20,14 @@ const activeIdx = ref(0);
 
 const modules = import.meta.glob('../data/grammar/*.json');
 
+// LessonView 切课时复用本组件，必须丢掉上一课的讲解缓存，否则会显示上一课的内容
+watch(() => props.lessonId, () => {
+  topics.value = [];
+  note.value = '';
+  activeIdx.value = 0;
+  show.value = false;
+});
+
 // topicIdx：grammar-map 第 i 个要点对应讲解第 i 个 topic；要点可能附带额外参考 Unit，按序号打开才不会错位
 const open = async (refUnit?: number, topicIdx?: number) => {
   if (!topics.value.length) {
