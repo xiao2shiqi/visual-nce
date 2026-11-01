@@ -20,7 +20,8 @@ const activeIdx = ref(0);
 
 const modules = import.meta.glob('../data/grammar/*.json');
 
-const open = async (refUnit?: number) => {
+// topicIdx：grammar-map 第 i 个要点对应讲解第 i 个 topic；要点可能附带额外参考 Unit，按序号打开才不会错位
+const open = async (refUnit?: number, topicIdx?: number) => {
   if (!topics.value.length) {
     const loader = modules[`../data/grammar/${props.lessonId}.json`];
     if (!loader) return;
@@ -28,7 +29,9 @@ const open = async (refUnit?: number) => {
     note.value = data.default?.note ?? data.note ?? '';
     topics.value = (data.default?.topics ?? data.topics ?? []) as Topic[];
   }
-  if (refUnit != null) {
+  if (topicIdx != null && topicIdx < topics.value.length) {
+    activeIdx.value = topicIdx;
+  } else if (refUnit != null) {
     const idx = topics.value.findIndex((t) => t.refUnit === refUnit);
     if (idx >= 0) activeIdx.value = idx;
   }

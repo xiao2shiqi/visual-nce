@@ -73,7 +73,7 @@ const points = computed<GrammarPoint[]>(() => {
             class="step-chip inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium"
             :class="hasStudy ? 'cursor-pointer' : 'pointer-events-none'"
             :title="hasStudy ? '点击看本课语法讲解' : `${book.name}（${book.edition}）Unit ${ref.unit}`"
-            @click="hasStudy && studyRef?.open(ref.unit)"
+            @click="hasStudy && studyRef?.open(ref.unit, i)"
           >
             <span class="font-bold font-mono">Unit {{ ref.unit }}</span>
             <span class="opacity-80">{{ ref.title }}</span>
