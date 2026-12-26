@@ -58,8 +58,16 @@ gen_output*.txt
 nce2_gen_output*.txt
 nce1_missing_images_prompts.md
 
+# R2-hosted media assets (synced via `npm run sync:media`, not tracked in Git)
+public/audio/
+public/images/
+
+# R2 sync local manifest
+.r2-sync-manifest.json
+
 # Python scripts (image generation / analysis tools, not part of the build)
 scripts/*
+!scripts/sync_media_to_r2.mjs
 !scripts/validate_lessons.py
 # 生图管线脚本是 CLAUDE.md §1 协议的参考实现，纳入跟踪
 !scripts/compress_images.py
