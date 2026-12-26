@@ -1,7 +1,5 @@
 # 项目规则
 
-> **Language note**: Please always use simple English. I am learning English.
-
 ## 1. 生图管线（Antigravity 编辑模式，2026-07-04 定稿）
 
 ### 1.1 通道
@@ -52,9 +50,9 @@ Save as <frame_id>.png in the current directory.
 1. **通读全课台词**（课程 JSON 的 segments），先判断现有图讲的是不是这个故事——叙事错位比风格漂移更常见也更致命（L139 整课画错故事、L143 悲伤台词配赏花图，都是这么漏掉的）。
 2. 设计分镜：每课 ≥5 帧，优先覆盖剧情转折点 / 动作变化点 / punchline。
 3. 按 §1.2 生成，逐帧用 Read 工具查看验收（标准见 §4）。
-4. 转 WebP 入库，**同步更新课程 JSON 的 `segments[].image` 映射**，删除不再引用的旧图。
+4. 转 WebP 存入 `public/images/...`，**同步更新课程 JSON 的 `segments[].image` 映射**，删除不再引用的旧图。
 5. 校验：JSON 里每个图片引用的文件都存在；`jq .` 语法通过。
-6. Git 提交。
+6. 媒体同步与提交：运行 `npm run sync:media` 将新图增量上传至 Cloudflare R2（`public/images/` 与 `public/audio/` 已 `.gitignore`，不进 Git），再提交代码与 JSON。
 
 参考实现：`scripts/nce1/generate_l137_storyboard.py`（含 L137 实际使用的四段编辑指令）。
 
@@ -111,11 +109,12 @@ Save as <frame_id>.png in the current directory.
 
 - 始终在 `main` 分支直接工作，及时提交。
 
-## 8. 发布规则
+## 8. 发布与媒体托管规则
 
-- 本项目采用 **Cloudflare Workers (Static Assets) + Wrangler** 本地一键发布模式。
-- 发布命令：`npm run deploy`（等价于 `npm run build && wrangler deploy`）。
-- 部署目标：`nce.xiao27.com`（`wrangler.jsonc`）。
+- 本项目采用 **Cloudflare Workers (Static Assets) + Cloudflare R2 (`visual-nce-media`) + Wrangler** 本地一键发布模式。
+- 媒体资源（`public/audio/` 与 `public/images/`）托管在 R2，不进 Git 也不打包进 `dist/`；新增或替换媒体后运行 `npm run sync:media` 增量同步到 R2。
+- 本地开发（`npm run dev`）缺少本地媒体时自动 302 回退到 `https://nce.xiao27.com`。
+- 发布命令：`npm run deploy`（等价于 `npm run build && wrangler deploy`），部署目标：`nce.xiao27.com`（`wrangler.jsonc`）。
 
 ## 设计规范（强制）
 
@@ -128,4 +127,3 @@ Save as <frame_id>.png in the current directory.
   一律用语义类（`bg-base`、`bg-raised`、`text-ink`、`border-line`、`.btn-primary` 等），
   否则主题切换不生效。例外见 BRAND.md。
 - **圆角只有三档**：`rounded-md` / `rounded-xl` / `rounded-full`。
-- `BRAND.md` 与 `brand.css` 的真源在 xiao27-hub，本地不要直接改，用 `npm run sync:brand` 同步。
