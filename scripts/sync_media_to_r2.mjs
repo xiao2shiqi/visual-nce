@@ -124,11 +124,16 @@ async function main() {
   const manifest = FORCE ? {} : await loadManifest();
   const files = [];
 
+  const invalidNames = [];
   for (const sub of TARGET_DIRS) {
     const dir = path.join(PUBLIC_DIR, sub);
     const found = await walk(dir);
     for (const fullPath of found) {
       const rel = path.relative(PUBLIC_DIR, fullPath).split(path.sep).join('/');
+      if (rel.includes('..')) {
+        invalidNames.push(rel);
+        continue;
+      }
       const stat = await fs.stat(fullPath);
       const prev = manifest[rel];
       if (!FORCE && prev && prev.size === stat.size && prev.mtimeMs === Math.floor(stat.mtimeMs)) {
@@ -136,6 +141,12 @@ async function main() {
       }
       files.push({ key: rel, fullPath, size: stat.size, mtimeMs: Math.floor(stat.mtimeMs) });
     }
+  }
+
+  if (invalidNames.length > 0) {
+    console.error('ERROR: Filenames containing ".." trigger Cloudflare API WAF 403. Rename these files first:');
+    for (const name of invalidNames) console.error(`  - public/${name}`);
+    process.exit(1);
   }
 
   const total = files.length;
