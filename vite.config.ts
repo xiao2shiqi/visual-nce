@@ -42,5 +42,13 @@ function remoteMediaFallbackPlugin(): Plugin {
 // https://vite.dev/config/
 export default defineConfig({
   base: '/',
-  plugins: [vue(), remoteMediaFallbackPlugin()],
+  plugins: [
+    vue({
+      template: {
+        // /audio/* 与 /images/* 托管在 Cloudflare R2，不作为本地模块静态打包
+        transformAssetUrls: false,
+      },
+    }),
+    remoteMediaFallbackPlugin(),
+  ],
 })
