@@ -1,99 +1,71 @@
 # 生图管线与课程插画验收规范
 
-## 1. 生图管线（Antigravity 编辑模式，2026-07-04 定稿）
+## 1. 生图通道与并发控制
 
-### 1.1 通道
+### 1.1 首选通道：Antigravity 内置 `image-generator` 子代理（Nano Banana）
 
-生图统一走 **Antigravity CLI（`agy`）**：Google 账号 OAuth + AI Pro 会员额度，无需 API key。
-（历史备注：Gemini API key 与 Gemini CLI OAuth 均因账号区域限制不可用，勿再尝试。）
+日常修补与分批重画（每批 ≤30 帧）直接调用内置 `image-generator` 子代理：
+- **并发上限 2–3 个**：同时发 5–6 个并发会触发服务器端 `HTTP 503` 拥堵；控制在 2–3 并发成功率接近 100%。
+- **输出位置**：`image-generator` 固定输出 `.jpg` 到当前会话的 artifact 根目录；审图通过后用 `scripts/pack_images.py` 统一转 WebP 并切缩略图。
+- **额度基准**：Ultra / 5x 账号单 5 小时窗口可稳跑 30+ 帧（实时余量在 Antigravity App **Settings > Usage** 查看）。
 
-非交互调用（cwd 必须设为课程图片目录，如 `public/images/nce1/l137/`）：
+### 1.2 备选通道：Antigravity CLI（`agy`）
+
+仅在需要无人值守大批量脚本挂机时使用（cwd 设为课程图片目录，参考 `scripts/nce1/generate_l137_storyboard.py`）：
 
 ```bash
 agy --add-dir . --dangerously-skip-permissions --print-timeout 8m -p "<prompt>"
 ```
 
-### 1.2 核心原理：编辑，不要文生图
+注意检查 `~/.gemini/antigravity-cli/scratch/` 拷回与字节数防假文件。
 
-一致性的关键是让模型**看到锚点图的像素**，而不是读它的文字描述。所以除每课第一张外，一律用「图像编辑」：
+### 1.3 核心原理：像素锚点编辑，而非重复文生图
+
+一致性的关键是让模型**看到锚点图的像素**。除每课第一张锚点图外，一律传锚点图做图像编辑：
 
 ```text
-CRITICAL: image EDITING task. Pass <anchor>.webp (current directory) as an
-INPUT IMAGE to your image editing tool so the model sees the pixels.
-Output MUST keep the exact same wide landscape framing as the input.
-
-Edit instruction: keep the painting exactly as it is — same <场景要素清单>,
-same <人物名 + 发型 + 服装>, same watercolor style. Make ONLY these changes:
-1) ... 2) ... 3) ...  NO text or letters anywhere.
-
-Save as <frame_id>.png in the current directory.
+Edit the reference image to create a 16:9 wide landscape Studio Ghibli hand-drawn ink and watercolor illustration.
+Base reference image: <anchor_path>
+Keep the EXACT same <场景要素清单>, <人物名 + 发型 + 服装>, and watercolor style.
+Make ONLY these changes: 1) ... 2) ...
+Wide 16:9 landscape framing. Strictly NO text, NO letters, NO signs anywhere.
 ```
 
-要点：
-- 「keep exactly as it is + Make ONLY these changes」是固定句式，改动列表越少越稳。
-- 锚点选择：默认 `scene1`；**连续剧情帧用上一帧作锚点**（链式编辑，背景道具能跨帧延续，见 L143 垃圾场三连）；回到旧场景就换回该场景的锚点。
-- 整课重画 / 新课：先用文生图出 `scene1`（宽幅横版，含完整人物定义），验收合格后再链式编辑其余帧。电话戏等双场景课用分屏构图（见 L139 scene1）。
-- **换人修正（见 L141 爷爷→妈妈）**：某个角色画错时不必整课重画——对每帧做「REPLACE X with Y, keep everything else」的换人编辑。跨帧脸部一致的做法：先换 scene1，后续帧**同时传两张图**——原帧作 BASE image to edit + 换好人的 scene1 作 IDENTITY REFERENCE for the face/hair/clothing。
+- **锚点选择**：默认用同课合格帧（或新画的 `scene1_b`）作锚点；连续剧情用上一帧链式编辑；人物性别/年龄画错时可传双参考图（原帧作构图底座 + 换好人的帧作身份参考）。
+- **最小改动优先**：先判哪些课只需调 JSON 映射（0 帧）、哪些课只需补 1–3 帧对齐现有锚点，仅对整课串课或整课错景的课做 5 帧重画。
 
-### 1.3 已知的坑（每条都踩过）
+### 1.4 硬约束（防踩坑）
 
-1. **scratch 目录**：agy 常把输出存到 `~/.gemini/antigravity-cli/scratch/` 而不是 cwd，每帧跑完必须检查并拷回。
-2. **假文件**：额度耗尽时 agy 可能把输入图复制成输出文件名——**字节数与锚点图完全相同即为假文件**，入库前必须比对（`ls -la` 看 size 或哈希）。
-3. **额度锁**：连续生成触发约 4.5 小时的 quota lock。实测单窗口 12–20 帧（保守按 15 规划）；prompt 用绝对路径+独特文件名可减少内耗。批量任务按课分批，锁了记录进度等重置。
-4. **方图**：偶发输出 1024x1024 正方形，播放器会裁掉顶部（气泡最常受害）。prompt 里必须带 `keep the exact same wide landscape framing`；出图后校验尺寸应为 1376x768。
-5. **格式**：输出为 PNG，入库前转 WebP（`PIL: quality=82, method=6`），命名 `<frame_id>.webp`。
-6. **缓存（教训：L139 上线后用户看到旧图）**：站点走 Cloudflare CDN，**禁止用旧文件名原地覆盖已上线的图**——强刷也清不掉边缘缓存。替换已上线的图必须换文件名（加 `_b`/`_c` 后缀）并同步更新 JSON 引用；新增帧用新名字则无此问题。
+1. **防 Cloudflare CDN 缓存**：禁止用旧文件名原地覆盖已上线图片。替换已上线图必须换新文件名（加 `_b` / `_c` 后缀），同步更新课程 JSON 与 `curriculum.json` 缩略图。
+2. **宽幅横版**：必须为 16:9 宽幅（`1344×756` / `1376×768` / `1408×768`），严禁 1:1 方图；`pack_images.py` 会自动拦截非横版图与同课重复假文件。
+3. **格式与缩略图**：正图 WebP（`quality=82, method=6`），更换开场图时同步生成 480px 宽缩略图 `thumb_b.webp`（`quality=80, method=6`）并更新 `src/data/curriculum.json`。
 
-### 1.4 单课工作流（强制顺序）
+## 2. 批量质检与修复标准流程
 
-1. **通读全课台词**（课程 JSON 的 segments），先判断现有图讲的是不是这个故事——叙事错位比风格漂移更常见也更致命。
-2. 设计分镜：每课 ≥5 帧，优先覆盖剧情转折点 / 动作变化点 / punchline。
-3. 按 §1.2 生成，逐帧用 Read 工具查看验收（标准见 §4）。
-4. 转 WebP 存入 `public/images/...`，**同步更新课程 JSON 的 `segments[].image` 映射**，删除不再引用的旧图。
-5. 校验：JSON 里每个图片引用的文件都存在；`jq .` 语法通过。
-6. 媒体同步与提交：运行 `npm run sync:media` 将新图增量上传至 Cloudflare R2（`public/images/` 与 `public/audio/` 已 `.gitignore`，不进 Git），再提交代码与 JSON。
+1. **自动扫描 + 5×5 总览拼图**：
+   ```bash
+   python3 scripts/audit_images.py nce2 41 55 --out-dir /tmp/visual-nce-audit
+   ```
+   自动查出 HTTP 错误、方图、重复哈希假文件、图数不足 5 张，并按每 5 课输出一张 5×5 总览拼图。**先看总览拼图再精查疑似问题帧**，避免逐张读取 50+ 原图撑爆上下文。
+2. **通读问题课台词**：对照 `src/data/lessons/<id>.json` 的 `segments`，按严重度分级（P0 串课/错人错景/方图/文字污染/角色复制；P1 假文件/映射错位/局部变装）。
+3. **生成与单帧审图**：2–3 并发调用 `image-generator`，每帧用 `Read` 验收通过再入库。
+4. **打包与写 JSON**：用 `scripts/pack_images.py` 批量转 WebP + 缩略图，更新 `src/data/lessons/*.json` 与 `src/data/curriculum.json`，`jq empty` 校验语法。
+5. **同步、部署与线上复核**：
+   ```bash
+   npm run sync:media && npm run deploy
+   python3 scripts/audit_images.py nce2 41 55 --live --out-dir /tmp/visual-nce-verify
+   ```
+   再由内置 `browser` 子代理抽查/全量核验线上页面，确认零残余缺陷后提交 `main`。
 
-参考实现：`scripts/nce1/generate_l137_storyboard.py`。
+## 3. 视觉风格与验收标准
 
-## 2. 视觉风格与 Prompt 规格（强制性）
+- **画风**：带水彩质感的吉卜力工作室（Studio Ghibli）手绘插画风，严禁写实、3D 渲染或科幻厚涂。
+- **人物与场景一致性**：全课发型、服装、年龄、空间布局连贯；同性别多角色同帧加 `STRICTLY N INDIVIDUALS ONLY` 防角色复制。
+- **叙事对齐**：画面与对应 `segment` 剧情进度一致，不提前剧透，无凭空多出的角色。
+- **环境纯净度**：画面严禁任何文字、数字、外文海报、字幕或带字气泡（招牌、证书、车牌一律画空白）。
+- **性别校验**：不确定角色性别时先查 `src/data/voice-profiles/{book}.json`（男 <155Hz，女 175–260Hz，儿童 >260Hz），模糊区结合文本称谓交叉确认。
 
-- **视觉风格**：带水彩质感的吉卜力工作室（Studio Ghibli）插画风格。严禁写实、3D 渲染或非吉卜力风格。
-- **Master Specs（物理强锚定）**：每课的人物与场景定义要完整写进 prompt——
-  - 人物：发型（色/长/款）、上装（色/领/袖/饰）、下装、特定配饰，附 `CRITICAL: MALE/FEMALE`。
-  - 场景：物理边界（如：严格在厨房内）、主色调、核心地标；需要排他时写 `Strictly in [A], NO [B]`。
-- **环境纯净度**：每帧 prompt 必须包含 `NO text or letters anywhere`（思想气泡允许，气泡内不得有文字；剧情需要的招牌一律画成空白风化的牌面）。
-- **叙事剧透防护**：scene1 不得提前展示故事中计划揭秘的道具；每帧只反映角色此刻的剧情位置。
-- **人物复制防护**：两个同性别角色同帧时加三层约束：`STRICTLY N INDIVIDUALS ONLY. Do NOT duplicate any character.` + 逐人指定位置外貌 + `These are DIFFERENT people`。
-- **封面图同步**：`scene1` 同时用于 `curriculum.json`（缩略图 `thumb.webp`）和课程 JSON 的根 `image` 字段。
+## 4. 图片继承机制（LessonView）
 
-## 3. 数据完整性与教材对齐
-
-- **台词校验**：对照 `.lrc` 文件，确保对话片段 100% 完整。
-- **性别判定（强制）**：画任何角色前先查声纹档案 `src/data/voice-profiles/{book}.json`（男 <155Hz，女 175–260Hz，儿童 >260Hz）。
-  1. 高置信判定直接采信，**不沿用旧图的人物设定**。
-  2. F0 落在 140–175Hz 模糊区（标记 REVIEW）时，用文本称谓交叉判定（she/he、Miss/Mrs/Mr、人名）。
-  3. 两者仍矛盾的课，用 agy 让 Gemini 听原始音频抽查。
-
-## 4. 课程验收标准
-
-1. **物理一致性**：Scene 2+ 与锚点帧的发型、服装、场景色调完全相同；严禁"变装"或"变脸"。
-2. **叙事对齐**：每帧画面与该时间点台词的剧情位置一致，不提前剧透，不跳跃。
-3. **语义匹配**：画面直观呈现 Segment 核心动词与课文关键名词。
-4. **环境纯净度**：画面无文字、字幕、带字对话气泡、漫画分栏。
-5. **JSON 有效性**：中文翻译地道，JSON 结构合规（`jq .` 验证）。
-
-## 5. 交付自检流程
-
-生成完成后必须用 `Read` 工具逐帧查看，确认：
-- [ ] 叙事节点正确：每帧画面与对应台词的故事进度一致，无剧透。
-- [ ] 角色一致性：全课发型/服装/年龄无漂移，无重复人物。
-- [ ] 场景正确：每帧位于正确的物理空间。
-- [ ] 无文字污染：图面无任何字符。
-- [ ] 尺寸为 1376x768 横幅（非方图），字节数与锚点图不同（防假文件）。
-- [ ] JSON 图片映射完整：`实际图片数 >= 5`，每个引用的文件都存在，无未引用的废图。
-
-## 6. 图片继承机制（LessonView）
-
-- **无 `image` 字段的 segment**：回溯最近一个有图的 segment 继续显示，不跳回根图。
-- **根图**：仅在音轨开始、尚未到达第一个有图 segment 之前作为默认背景。
-- **验收核查**：统计每张图实际显示时长，单张超过 30% 说明有段落未映射，需补 `image` 字段。
+- 无 `image` 字段的 segment 继承最近一个有图 segment 的图片；根 `image` 仅在首个有图 segment 之前作为默认背景。
+- 封面缩略图（`curriculum.json`）应与开场图（根 `image`）保持一致。

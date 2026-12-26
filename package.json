@@ -8,7 +8,8 @@
     "build": "vue-tsc -b && vite build",
     "preview": "vite preview",
     "deploy": "npm run build && wrangler deploy",
-    "sync:media": "node scripts/sync_media_to_r2.mjs"
+    "sync:media": "node scripts/sync_media_to_r2.mjs",
+    "check:images": "python3 scripts/audit_images.py"
   },
   "dependencies": {
     "vue": "^3.5.24"
