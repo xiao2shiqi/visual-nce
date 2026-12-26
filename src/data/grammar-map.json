@@ -1885,6 +1885,14 @@
     ],
     "nce2-l2": [
       {
+        "point": "现在进行时与一般现在时（频度副词）",
+        "refs": {
+          "int": [
+            3
+          ]
+        }
+      },
+      {
         "point": "一般过去时连贯叙事（got up, looked, rang, said, asked, repeated, arrived）",
         "refs": {
           "int": [
@@ -1893,16 +1901,15 @@
         }
       },
       {
-        "point": "引语中现在进行时表说话时刻的动作，与叙事过去时形成对比（'I'm having breakfast' / 'What are you doing?'）",
+        "point": "引语里的现在进行时",
         "refs": {
           "int": [
-            1,
-            3
+            1
           ]
         }
       },
       {
-        "point": "until 表示直到某时间点为止（stay in bed until lunchtime）",
+        "point": "until 表示「直到……为止」",
         "refs": {
           "int": [
             120
@@ -1930,11 +1937,10 @@
         }
       },
       {
-        "point": "have been + for（He has been there for six months）",
+        "point": "持续了多久",
         "refs": {
           "int": [
-            11,
-            12
+            11
           ]
         }
       },
@@ -1957,7 +1963,7 @@
         }
       },
       {
-        "point": "一般过去时与现在对比",
+        "point": "完成时与过去时对比",
         "refs": {
           "int": [
             13
@@ -1967,16 +1973,23 @@
     ],
     "nce2-l6": [
       {
-        "point": "现在完成时与一般过去时（I have just moved / a beggar knocked）",
+        "point": "冠词 a/an、the 与 some",
         "refs": {
           "int": [
-            13,
-            14
+            72
           ]
         }
       },
       {
-        "point": "ask for（He asked me for a meal）",
+        "point": "现在完成时对比过去时",
+        "refs": {
+          "int": [
+            13
+          ]
+        }
+      },
+      {
+        "point": "动词搭配：ask for",
         "refs": {
           "int": [
             133
@@ -1986,7 +1999,7 @@
     ],
     "nce2-l7": [
       {
-        "point": "过去进行时（detectives were waiting / were expecting）",
+        "point": "过去进行时基础",
         "refs": {
           "int": [
             6
@@ -1994,7 +2007,7 @@
         }
       },
       {
-        "point": "过去进行时与一般过去时交织",
+        "point": "两种过去时交织",
         "refs": {
           "int": [
             6
@@ -2022,18 +2035,18 @@
     ],
     "nce2-l9": [
       {
-        "point": "过去完成时（a large crowd had gathered）",
+        "point": "时间介词 on / at / in",
         "refs": {
           "int": [
-            15
+            121
           ]
         }
       },
       {
-        "point": "时间介词 on / at（On Wednesday evening / at the last moment）",
+        "point": "过去完成时（a large crowd had gathered）",
         "refs": {
           "int": [
-            121
+            15
           ]
         }
       }
@@ -2058,18 +2071,18 @@
     ],
     "nce2-l11": [
       {
-        "point": "过去进行时 + when（I was having dinner when Tony came in）",
+        "point": "时态复习：一般现在、一般过去、过去进行与现在完成时",
         "refs": {
           "int": [
-            6
+            13
           ]
         }
       },
       {
-        "point": "used to 与现在对比（Tony worked... years ago, but is now working）",
+        "point": "过去进行时打断句",
         "refs": {
           "int": [
-            18
+            6
           ]
         }
       }
@@ -2102,7 +2115,7 @@
         }
       },
       {
-        "point": "现在进行时表现阶段（they are visiting all parts of the country）",
+        "point": "现在进行时表阶段性状态",
         "refs": {
           "int": [
             1
@@ -2158,7 +2171,7 @@
         }
       },
       {
-        "point": "let sb do（if he lets you go）",
+        "point": "使役动词 let",
         "refs": {
           "int": [
             55
@@ -2168,7 +2181,7 @@
     ],
     "nce2-l17": [
       {
-        "point": "must be 表推测（She must be at least thirty-five）",
+        "point": "must 表推测",
         "refs": {
           "int": [
             28
@@ -2176,7 +2189,15 @@
         }
       },
       {
-        "point": "in spite of（In spite of this, she often appears...）",
+        "point": "must 与 have to（必须／不得不）",
+        "refs": {
+          "int": [
+            31
+          ]
+        }
+      },
+      {
+        "point": "in spite of 让步",
         "refs": {
           "int": [
             113
@@ -2186,6 +2207,14 @@
     ],
     "nce2-l18": [
       {
+        "point": "have 的两种用法：实义动词 vs. 拥有（have got）",
+        "refs": {
+          "int": [
+            17
+          ]
+        }
+      },
+      {
         "point": "过去完成时（After I had had lunch / I had left it on a chair）",
         "refs": {
           "int": [
@@ -2194,18 +2223,17 @@
         }
       },
       {
-        "point": "as + 过去进行时（As I was looking for it...）",
+        "point": "as 引导的同时动作",
         "refs": {
           "int": [
-            6,
-            116
+            6
           ]
         }
       }
     ],
     "nce2-l19": [
       {
-        "point": "may / might 表可能（The play may begin at any moment）",
+        "point": "may/might 表可能",
         "refs": {
           "int": [
             29
@@ -2213,7 +2241,7 @@
         }
       },
       {
-        "point": "may have done 对过去的推测（It may have begun already）",
+        "point": "may have done 推测过去",
         "refs": {
           "int": [
             30
@@ -2221,7 +2249,7 @@
         }
       },
       {
-        "point": "May I...? 请求许可",
+        "point": "Can / Could / May / Might 请求许可与委婉表达",
         "refs": {
           "int": [
             37
@@ -2240,7 +2268,7 @@
         }
       },
       {
-        "point": "without + -ing（without catching anything）",
+        "point": "介词后加动名词",
         "refs": {
           "int": [
             60
@@ -2250,11 +2278,10 @@
     ],
     "nce2-l21": [
       {
-        "point": "被动语态 + 情态（planes can be heard night and day）",
+        "point": "被动语态及其变体",
         "refs": {
           "int": [
-            42,
-            43
+            42
           ]
         }
       },
@@ -2269,7 +2296,15 @@
     ],
     "nce2-l22": [
       {
-        "point": "dream of + -ing（never dreamed of receiving...）",
+        "point": "动词 + 介词搭配（of / from / in / on）",
+        "refs": {
+          "int": [
+            135
+          ]
+        }
+      },
+      {
+        "point": "介词后接 -ing",
         "refs": {
           "int": [
             62
@@ -2286,6 +2321,14 @@
       }
     ],
     "nce2-l23": [
+      {
+        "point": "时态复习：过去完成时 vs. 一般过去时",
+        "refs": {
+          "int": [
+            15
+          ]
+        }
+      },
       {
         "point": "间接引语（she said that she would come）",
         "refs": {
@@ -2314,7 +2357,7 @@
         }
       },
       {
-        "point": "被动完成疑问（Had the money been stolen?）",
+        "point": "被动完成时疑问句",
         "refs": {
           "int": [
             43
@@ -2324,11 +2367,9 @@
     ],
     "nce2-l25": [
       {
-        "point": "并列句与并列连词（and / but / so / however）",
+        "point": "并列句与并列连词",
         "refs": {
-          "int": [
-            110
-          ]
+          "int": []
         }
       },
       {
@@ -2342,6 +2383,14 @@
     ],
     "nce2-l26": [
       {
+        "point": "一般现在时 vs 现在进行时 & 状态动词",
+        "refs": {
+          "int": [
+            4
+          ]
+        }
+      },
+      {
         "point": "宾语从句（They tell you what a picture is 'about'）",
         "refs": {
           "int": [
@@ -2352,15 +2401,21 @@
     ],
     "nce2-l27": [
       {
-        "point": "并列句：so 表因果与 and 表顺承",
+        "point": "一般过去时：连贯叙事",
         "refs": {
           "int": [
-            110
+            5
           ]
         }
       },
       {
-        "point": "动副短语与代词位置（put up / put out）",
+        "point": "并列句：so 因果与 and 顺承",
+        "refs": {
+          "int": []
+        }
+      },
+      {
+        "point": "动副短语与宾语位置",
         "refs": {
           "int": [
             137
@@ -2378,7 +2433,7 @@
         }
       },
       {
-        "point": "定语从句 who（one of those rare people who believe(s)...）",
+        "point": "who 引导定语从句",
         "refs": {
           "int": [
             92
@@ -2396,7 +2451,15 @@
         }
       },
       {
-        "point": "被动/过去分词修饰（a small aeroplane called a 'Pilatus Porter'）",
+        "point": "现在完成时与一般过去时对比",
+        "refs": {
+          "int": [
+            13
+          ]
+        }
+      },
+      {
+        "point": "过去分词作定语",
         "refs": {
           "int": [
             97
@@ -2405,6 +2468,14 @@
       }
     ],
     "nce2-l30": [
+      {
+        "point": "冠词与不定限定词 (a/an, the, some, any)",
+        "refs": {
+          "int": [
+            72
+          ]
+        }
+      },
       {
         "point": "过去进行时铺垫背景 + 一般过去时打断（were playing/were rowing 对比 Suddenly...kicked/struck/laughed/threw）",
         "refs": {
@@ -2424,17 +2495,25 @@
     ],
     "nce2-l31": [
       {
-        "point": "used to + 动词原形，表过去反复的习惯或状态、现在已不同（used to work in a small shop / used to work fourteen hours a day / used to make spare parts）",
+        "point": "used to 表过去习惯",
         "refs": {
           "int": [
             18
+          ]
+        }
+      },
+      {
+        "point": "过去进行时：讲述当时的情景",
+        "refs": {
+          "int": [
+            6
           ]
         }
       }
     ],
     "nce2-l32": [
       {
-        "point": "not so... as 比较（People are not so honest as they once were）",
+        "point": "比不过的比较",
         "refs": {
           "int": [
             107
@@ -2442,18 +2521,25 @@
         }
       },
       {
-        "point": "比较级 + than ever（greater than ever before）",
+        "point": "更胜以往的比较级",
         "refs": {
           "int": [
-            105,
-            106
+            105
           ]
         }
       }
     ],
     "nce2-l33": [
       {
-        "point": "before + 一般过去时（Nearly a week passed before the girl was able to...）",
+        "point": "方位与运动介词和副词",
+        "refs": {
+          "int": [
+            126
+          ]
+        }
+      },
+      {
+        "point": "before 从句表示时长",
         "refs": {
           "int": [
             120
@@ -2461,7 +2547,7 @@
         }
       },
       {
-        "point": "was able to（过去具体一次做成某事）",
+        "point": "was able to 表示做成了",
         "refs": {
           "int": [
             26
@@ -2469,7 +2555,7 @@
         }
       },
       {
-        "point": "被动语态（was caught in a storm）",
+        "point": "被动语态 was done",
         "refs": {
           "int": [
             42
@@ -2498,7 +2584,15 @@
     ],
     "nce2-l35": [
       {
-        "point": "过去进行时表背景/被打断的动作，一般过去时表突发事件（When he was driving...he saw two thieves; As the thieves were trying to get away...Roy drove his bus; While the battered car was moving away, Roy stopped his bus）",
+        "point": "时态与语态综合复习",
+        "refs": {
+          "int": [
+            13
+          ]
+        }
+      },
+      {
+        "point": "过去进行时：背景动作与突发打断",
         "refs": {
           "int": [
             6
@@ -2506,7 +2600,7 @@
         }
       },
       {
-        "point": "used to 表过去的习惯/状态，与现在对比（Roy Trenton used to drive a taxi）",
+        "point": "used to 表过去习惯或身份",
         "refs": {
           "int": [
             18
@@ -2514,7 +2608,7 @@
         }
       },
       {
-        "point": "such...that 结果状语从句（got such a fright that he dropped the bag）",
+        "point": "such...that 表结果",
         "refs": {
           "int": [
             102
@@ -2533,7 +2627,7 @@
         }
       },
       {
-        "point": "将来进行时（Tomorrow he will be watching her / will be waiting for her）",
+        "point": "将来进行时 will be doing",
         "refs": {
           "int": [
             24
@@ -2543,7 +2637,15 @@
     ],
     "nce2-l37": [
       {
-        "point": "将来被动语态（The Olympic Games will be held in our country）",
+        "point": "将来进行时与将来完成时",
+        "refs": {
+          "int": [
+            24
+          ]
+        }
+      },
+      {
+        "point": "将来时的被动语态",
         "refs": {
           "int": [
             43
@@ -2551,7 +2653,7 @@
         }
       },
       {
-        "point": "as 原因（As many people will be visiting...）",
+        "point": "as 表原因",
         "refs": {
           "int": [
             116
@@ -2561,7 +2663,7 @@
     ],
     "nce2-l38": [
       {
-        "point": "过去完成时 + before（had lived in the Mediterranean before he returned）",
+        "point": "过去完成时与 no sooner...than / hardly...when",
         "refs": {
           "int": [
             15
@@ -2569,7 +2671,7 @@
         }
       },
       {
-        "point": "dream of + -ing（He had often dreamed of retiring）",
+        "point": "动词+介词+动名词",
         "refs": {
           "int": [
             62
@@ -2579,7 +2681,7 @@
     ],
     "nce2-l39": [
       {
-        "point": "whether 宾语从句（tell him whether the operation had been successful）",
+        "point": "间接疑问句",
         "refs": {
           "int": [
             50
@@ -2587,7 +2689,7 @@
         }
       },
       {
-        "point": "ask sb to do（he asked his doctor to tell him）",
+        "point": "ask sb to do 结构",
         "refs": {
           "int": [
             55
@@ -2605,7 +2707,7 @@
     ],
     "nce2-l40": [
       {
-        "point": "将来进行时问既定安排（Will you be seeing it? / be spending your holidays abroad? / be staying in England?）",
+        "point": "将来进行时打听既定安排",
         "refs": {
           "int": [
             24
@@ -2613,7 +2715,7 @@
         }
       },
       {
-        "point": "虚拟条件句：if+过去式, would+动词原形，表对现在的假设（if you ate more and talked less, we would both enjoy our dinner）",
+        "point": "虚拟条件句：if 过去式 + would 原形",
         "refs": {
           "int": [
             38
@@ -2623,7 +2725,7 @@
     ],
     "nce2-l41": [
       {
-        "point": "needn't（You needn't be so rude about it）",
+        "point": "needn't 表示不必要",
         "refs": {
           "int": [
             32
@@ -2631,7 +2733,7 @@
         }
       },
       {
-        "point": "as 引导时间从句（as she looked at herself in the mirror）",
+        "point": "as 表示同时发生",
         "refs": {
           "int": [
             116
@@ -2649,11 +2751,18 @@
     ],
     "nce2-l42": [
       {
-        "point": "as 原因 + 过去完成时（As we had had a long walk...）",
+        "point": "have + 名词构成动作短语",
         "refs": {
           "int": [
-            15,
-            116
+            17
+          ]
+        }
+      },
+      {
+        "point": "过去完成时表原因",
+        "refs": {
+          "int": [
+            15
           ]
         }
       },
@@ -2668,7 +2777,7 @@
     ],
     "nce2-l43": [
       {
-        "point": "be able to（the plane was able to rise / had been unable to...）",
+        "point": "能力表达：could / be able to",
         "refs": {
           "int": [
             26
@@ -2676,7 +2785,7 @@
         }
       },
       {
-        "point": "though 让步与 for 表原因（Though, at first, ... / for there were no more mountains）",
+        "point": "让步 though 与原因 for",
         "refs": {
           "int": [
             113
@@ -2686,7 +2795,15 @@
     ],
     "nce2-l44": [
       {
-        "point": "so + 形容词 + that / such + a + 名词 + that 结果状语从句（got so angry that she ran after them；got such a fright that they dropped the bag and ran away）",
+        "point": "动名词 (-ing) 与不定式 (to do) 作宾语",
+        "refs": {
+          "int": [
+            57
+          ]
+        }
+      },
+      {
+        "point": "so...that / such...that",
         "refs": {
           "int": [
             102
@@ -2694,18 +2811,17 @@
         }
       },
       {
-        "point": "过去完成时与过去进行时搭配的分层叙事（had rushed up / had sat down 与 was having a picnic / were going through the contents）",
+        "point": "过去完成时+过去进行时叙事",
         "refs": {
           "int": [
-            15,
-            6
+            15
           ]
         }
       }
     ],
     "nce2-l45": [
       {
-        "point": "过去完成被动（a large sum of money had been lost）",
+        "point": "过去完成时被动与情态动词被动",
         "refs": {
           "int": [
             43
@@ -2713,18 +2829,17 @@
         }
       },
       {
-        "point": "while + -ing（while taking his savings to the post office）",
+        "point": "while 加 -ing",
         "refs": {
           "int": [
-            68,
-            119
+            68
           ]
         }
       }
     ],
     "nce2-l46": [
       {
-        "point": "被动语态（boxes which contained clothing / could not be accounted for）",
+        "point": "被动语态（could not be accounted for）",
         "refs": {
           "int": [
             42,
@@ -2733,7 +2848,7 @@
         }
       },
       {
-        "point": "account for（无人能解释）",
+        "point": "动词+介词固定搭配",
         "refs": {
           "int": [
             133
@@ -2743,11 +2858,10 @@
     ],
     "nce2-l47": [
       {
-        "point": "被动 + 定语从句（a public house which was recently bought by...）",
+        "point": "被动语态与定语从句",
         "refs": {
           "int": [
-            92,
-            42
+            92
           ]
         }
       },
@@ -2758,11 +2872,19 @@
             47
           ]
         }
+      },
+      {
+        "point": "单元复习：be going to、过去完成时与 must have done",
+        "refs": {
+          "int": [
+            20
+          ]
+        }
       }
     ],
     "nce2-l48": [
       {
-        "point": "It is impossible for sb to do（when it is impossible for you to answer）",
+        "point": "形容词+不定式",
         "refs": {
           "int": [
             65
@@ -2774,6 +2896,14 @@
         "refs": {
           "int": [
             15
+          ]
+        }
+      },
+      {
+        "point": "单元复习：定语从句与第二单元核心句型",
+        "refs": {
+          "int": [
+            94
           ]
         }
       }
@@ -2788,7 +2918,7 @@
         }
       },
       {
-        "point": "状语从句：because 原因、although 让步、when 时间",
+        "point": "状语从句：because, although, when",
         "refs": {
           "int": [
             113
@@ -2798,7 +2928,15 @@
     ],
     "nce2-l50": [
       {
-        "point": "不定式表目的（sat in the front of the bus to get a good view of the countryside）",
+        "point": "一般现在时与现在进行时（状态动词不用进行时）",
+        "refs": {
+          "int": [
+            4
+          ]
+        }
+      },
+      {
+        "point": "to + 动词 表示目的",
         "refs": {
           "int": [
             64
@@ -2806,7 +2944,7 @@
         }
       },
       {
-        "point": "forget to do sth 忘记去做某事（I forgot to put you off）",
+        "point": "forget to do 忘记去做",
         "refs": {
           "int": [
             54
@@ -2814,7 +2952,7 @@
         }
       },
       {
-        "point": "as far as 结构表示范围终点（This is as far as we go）",
+        "point": "as far as 表示范围终点",
         "refs": {
           "int": [
             107
@@ -2824,7 +2962,15 @@
     ],
     "nce2-l51": [
       {
-        "point": "现在完成时 always（Hugh has always been fat）",
+        "point": "一般过去时（与现在完成时对比）",
+        "refs": {
+          "int": [
+            13
+          ]
+        }
+      },
+      {
+        "point": "现在完成时：一直以来",
         "refs": {
           "int": [
             7
@@ -2832,7 +2978,7 @@
         }
       },
       {
-        "point": "so... that 结果（things got so bad that he decided...）",
+        "point": "so…that 结果状语",
         "refs": {
           "int": [
             102
@@ -2840,7 +2986,7 @@
         }
       },
       {
-        "point": "decide to do（he decided to go on a diet）",
+        "point": "decide to 型动词",
         "refs": {
           "int": [
             54
@@ -2859,11 +3005,10 @@
         }
       },
       {
-        "point": "try to do（I have been trying to get my room in order）",
+        "point": "动词 + to 不定式",
         "refs": {
           "int": [
-            54,
-            57
+            54
           ]
         }
       }
@@ -2878,11 +3023,10 @@
         }
       },
       {
-        "point": "since then + 现在完成进行（they have been trying to find out）",
+        "point": "现在完成进行时",
         "refs": {
           "int": [
-            9,
-            12
+            9
           ]
         }
       },
@@ -2893,9 +3037,25 @@
             42
           ]
         }
+      },
+      {
+        "point": "一般过去时 vs 现在完成时 & 现在完成进行时",
+        "refs": {
+          "int": [
+            13
+          ]
+        }
       }
     ],
     "nce2-l54": [
+      {
+        "point": "冠词（a / the / 零冠词）与 some / any",
+        "refs": {
+          "int": [
+            72
+          ]
+        }
+      },
       {
         "point": "刚一……就……：no sooner ... than 结构",
         "refs": {
@@ -2905,7 +3065,7 @@
         }
       },
       {
-        "point": "程度与高阶表达（enough to / Nothing could have been...）",
+        "point": "程度表达与经典句型",
         "refs": {
           "int": [
             103
@@ -2914,6 +3074,14 @@
       }
     ],
     "nce2-l55": [
+      {
+        "point": "过去的习惯：used to 与 would",
+        "refs": {
+          "int": [
+            18
+          ]
+        }
+      },
       {
         "point": "现在完成被动（A new machine has been invented / has been used）",
         "refs": {
@@ -2953,7 +3121,15 @@
     ],
     "nce2-l57": [
       {
-        "point": "though / although 让步（Though she hesitated, she finally went in）",
+        "point": "介词搭配：in / at / with / into",
+        "refs": {
+          "int": [
+            127
+          ]
+        }
+      },
+      {
+        "point": "让步：虽然...但...",
         "refs": {
           "int": [
             113
@@ -2961,7 +3137,7 @@
         }
       },
       {
-        "point": "ask to do / ask for（asked to see a dress）",
+        "point": "动词接 to do",
         "refs": {
           "int": [
             54
@@ -2971,7 +3147,7 @@
     ],
     "nce2-l58": [
       {
-        "point": "is said to 据说（The village is said to possess a 'cursed tree'）",
+        "point": "据说……的两种说法",
         "refs": {
           "int": [
             45
@@ -2989,7 +3165,7 @@
     ],
     "nce2-l59": [
       {
-        "point": "used to 过去习惯（Rex used to sit outside our gate and bark）",
+        "point": "过去习惯 used to",
         "refs": {
           "int": [
             18
@@ -2997,7 +3173,7 @@
         }
       },
       {
-        "point": "would 表过去反复行为（he would bark until someone opened the gate）",
+        "point": "would 表过去反复动作",
         "refs": {
           "int": [
             36
@@ -3007,16 +3183,15 @@
     ],
     "nce2-l60": [
       {
-        "point": "will 表将来预测（A relation of yours is coming...will get a big surprise / will speak to you / will lead you away / will rush towards you / Your sister will be here）",
+        "point": "will 表将来的预测",
         "refs": {
           "int": [
-            21,
-            22
+            21
           ]
         }
       },
       {
-        "point": "will be doing 表已安排好的将来动作（She will be arriving this evening）",
+        "point": "will be doing 表将来进行",
         "refs": {
           "int": [
             24
@@ -3024,7 +3199,7 @@
         }
       },
       {
-        "point": "时间状语从句用一般现在时表将来（The moment you leave this tent, you will get a big surprise）",
+        "point": "时间状语从句：用一般现在时表将来",
         "refs": {
           "int": [
             25
@@ -3068,18 +3243,17 @@
         }
       },
       {
-        "point": "before + 情态（before they could get it under control）",
+        "point": "before 从句配 could",
         "refs": {
           "int": [
-            26,
-            120
+            26
           ]
         }
       }
     ],
     "nce2-l63": [
       {
-        "point": "过去完成时表示先发生的动作（he had finished, had included, she hadn't enjoyed）",
+        "point": "过去完成时：先发生的动作",
         "refs": {
           "int": [
             15
@@ -3087,10 +3261,10 @@
         }
       },
       {
-        "point": "as soon as 引导时间状语从句（As soon as he had finished）",
+        "point": "as soon as 时间状语从句",
         "refs": {
           "int": [
-            120
+            25
           ]
         }
       },
@@ -3105,6 +3279,14 @@
       }
     ],
     "nce2-l64": [
+      {
+        "point": "第三类条件句：与过去事实相反",
+        "refs": {
+          "int": [
+            40
+          ]
+        }
+      },
       {
         "point": "间接引语（He said that it would be possible to build...）",
         "refs": {
@@ -3124,16 +3306,23 @@
     ],
     "nce2-l65": [
       {
-        "point": "过去分词短语作状语（Dressed up as Father Christmas, he set off...）",
+        "point": "情态动词：should / ought to / must / have to",
         "refs": {
           "int": [
-            68,
-            97
+            33
           ]
         }
       },
       {
-        "point": "decide to do（decided to take some presents）",
+        "point": "分词短语作状语",
+        "refs": {
+          "int": [
+            68
+          ]
+        }
+      },
+      {
+        "point": "动词 + to do",
         "refs": {
           "int": [
             54
@@ -3143,7 +3332,15 @@
     ],
     "nce2-l66": [
       {
-        "point": "过去被动否定（The plane wasn't too badly damaged）",
+        "point": "使役结构：have something done",
+        "refs": {
+          "int": [
+            46
+          ]
+        }
+      },
+      {
+        "point": "被动语态",
         "refs": {
           "int": [
             42
@@ -3151,7 +3348,7 @@
         }
       },
       {
-        "point": "as... as 比较（sweet as honey）",
+        "point": "as...as 同级比较",
         "refs": {
           "int": [
             107
@@ -3161,16 +3358,23 @@
     ],
     "nce2-l67": [
       {
-        "point": "现在完成时总结一生（has spent his lifetime studying volcanoes）",
+        "point": "表能力与成功做到：can / be able to / manage to",
         "refs": {
           "int": [
-            7,
-            8
+            26
           ]
         }
       },
       {
-        "point": "spend + 时间 + -ing",
+        "point": "现在完成时总结经历",
+        "refs": {
+          "int": [
+            7
+          ]
+        }
+      },
+      {
+        "point": "spend + 时间 + 动词-ing",
         "refs": {
           "int": [
             63
@@ -3180,7 +3384,7 @@
     ],
     "nce2-l68": [
       {
-        "point": "avoid + -ing（I crossed the street to avoid meeting him）",
+        "point": "动词 + -ing",
         "refs": {
           "int": [
             53
@@ -3188,7 +3392,7 @@
         }
       },
       {
-        "point": "It was no use + -ing（It was no use pretending）",
+        "point": "固定表达 + -ing",
         "refs": {
           "int": [
             63
@@ -3206,16 +3410,15 @@
     ],
     "nce2-l69": [
       {
-        "point": "过去进行被动（I was being tested for a driving licence）",
+        "point": "过去进行时被动",
         "refs": {
           "int": [
-            43,
-            44
+            43
           ]
         }
       },
       {
-        "point": "过去完成被动（I had been asked to drive / After having been instructed）",
+        "point": "过去完成时被动",
         "refs": {
           "int": [
             43
@@ -3241,38 +3444,50 @@
         }
       },
       {
-        "point": "形容词短语作状语 & 连词 for 表原因",
+        "point": "形容词短语作状语 & 连词 for",
         "refs": {
-          "int": [
-            110
-          ]
+          "int": []
         }
       }
     ],
     "nce2-l71": [
       {
-        "point": "定语从句 which（Big Ben, the famous clock which can be heard...）",
+        "point": "定语从句 which/who",
         "refs": {
           "int": [
-            92,
-            95
+            92
           ]
         }
       },
       {
-        "point": "will 与条件（When you visit London, you will see...）",
+        "point": "when 从句与将来时",
         "refs": {
           "int": [
-            21,
-            25
+            21
           ]
         }
       },
       {
-        "point": "被动 + 情态（can be heard all over the world）",
+        "point": "情态动词 + 被动语态",
         "refs": {
           "int": [
             43
+          ]
+        }
+      },
+      {
+        "point": "复习：第三类条件句（KS64）",
+        "refs": {
+          "int": [
+            40
+          ]
+        }
+      },
+      {
+        "point": "复习：使役结构 have sth. done（KS66）",
+        "refs": {
+          "int": [
+            46
           ]
         }
       }
@@ -3287,7 +3502,7 @@
         }
       },
       {
-        "point": "过去完成被动 vs 延续至今的现在完成时",
+        "point": "时态与语态的纵深交织",
         "refs": {
           "int": [
             43
@@ -3297,7 +3512,15 @@
     ],
     "nce2-l73": [
       {
-        "point": "定语从句 who（Children who play truant from school...）",
+        "point": "简单句、并列句与复合句",
+        "refs": {
+          "int": [
+            109
+          ]
+        }
+      },
+      {
+        "point": "who 引导的定语从句",
         "refs": {
           "int": [
             92
@@ -3316,24 +3539,39 @@
     ],
     "nce2-l74": [
       {
-        "point": "过去完成时 had taken/had carried/had made themselves comfortable",
+        "point": "现在进行时与一般现在时",
+        "refs": {
+          "int": [
+            3
+          ]
+        }
+      },
+      {
+        "point": "状态动词（通常不用于进行时）",
+        "refs": {
+          "int": [
+            4
+          ]
+        }
+      },
+      {
+        "point": "过去完成时 had done",
         "refs": {
           "int": [
             15
           ]
         }
-      },
-      {
-        "point": "过去分词短语作状语 Dressed in dark glasses and old clothes",
-        "refs": {
-          "int": [
-            68,
-            97
-          ]
-        }
       }
     ],
     "nce2-l75": [
+      {
+        "point": "一般过去时",
+        "refs": {
+          "int": [
+            5
+          ]
+        }
+      },
       {
         "point": "分词伴随状语与感官动词（covering them with... / heard passing）",
         "refs": {
@@ -3343,25 +3581,33 @@
         }
       },
       {
-        "point": "高级叙事句式（It was not long before... / as near as she could）",
+        "point": "同级比较与叙事句式",
         "refs": {
           "int": [
-            110
+            107
           ]
         }
       }
     ],
     "nce2-l76": [
       {
-        "point": "现在完成被动（Macaroni has been grown in this area for 600 years）",
+        "point": "现在完成时",
         "refs": {
           "int": [
-            43
+            7
           ]
         }
       },
       {
-        "point": "for + 时间段与完成时",
+        "point": "现在完成进行时",
+        "refs": {
+          "int": [
+            9
+          ]
+        }
+      },
+      {
+        "point": "for 与 since 的时间表达",
         "refs": {
           "int": [
             12
@@ -3371,6 +3617,14 @@
     ],
     "nce2-l77": [
       {
+        "point": "一般过去时",
+        "refs": {
+          "int": [
+            5
+          ]
+        }
+      },
+      {
         "point": "现在完成时（The mummy has just had an operation）",
         "refs": {
           "int": [
@@ -3379,35 +3633,43 @@
         }
       },
       {
-        "point": "定语从句 who（a woman who died in 800 B.C.）",
+        "point": "现在完成进行时",
         "refs": {
           "int": [
-            92
+            9
           ]
         }
       }
     ],
     "nce2-l78": [
       {
-        "point": "介词后动名词与分词后置定语（After reading... / someone giving up）",
+        "point": "不定冠词 a/an 与定冠词 the",
         "refs": {
           "int": [
-            60
+            72
           ]
         }
       },
       {
-        "point": "高阶情感表达与形式主语（more than I could bear / easiest thing to do）",
+        "point": "零冠词（抽象名词与固定搭配）",
         "refs": {
           "int": [
-            65
+            75
+          ]
+        }
+      },
+      {
+        "point": "介词后动名词与分词作定语",
+        "refs": {
+          "int": [
+            60
           ]
         }
       }
     ],
     "nce2-l79": [
       {
-        "point": "used to（I used to travel by air / My parents used to live...）",
+        "point": "过去的习惯：used to 与 would",
         "refs": {
           "int": [
             18
@@ -3415,7 +3677,15 @@
         }
       },
       {
-        "point": "by air / by + 交通方式",
+        "point": "过去进行时与一般过去时",
+        "refs": {
+          "int": [
+            6
+          ]
+        }
+      },
+      {
+        "point": "by + 交通方式",
         "refs": {
           "int": [
             128
@@ -3425,33 +3695,49 @@
     ],
     "nce2-l80": [
       {
-        "point": "被动语态（the Crystal Palace which was built in Hyde Park）",
+        "point": "形容词最高级",
         "refs": {
           "int": [
-            42
+            108
           ]
         }
       },
       {
-        "point": "最高级（the most extraordinary building of the 19th century）",
+        "point": "同级比较（not as ... as）",
         "refs": {
           "int": [
-            108
+            107
+          ]
+        }
+      },
+      {
+        "point": "一般过去时的被动语态",
+        "refs": {
+          "int": [
+            42
           ]
         }
       }
     ],
     "nce2-l81": [
       {
-        "point": "过去完成时（When he had killed the guard, the prisoner dragged...）",
+        "point": "方位与方向介词",
         "refs": {
           "int": [
-            15
+            123
           ]
         }
       },
       {
-        "point": "-ing 短语作状语（Working rapidly in the darkness, he...）",
+        "point": "介词 with 和 in 的伴随与穿着表达",
+        "refs": {
+          "int": [
+            127
+          ]
+        }
+      },
+      {
+        "point": "-ing 分词短语作状语",
         "refs": {
           "int": [
             68
@@ -3461,34 +3747,49 @@
     ],
     "nce2-l82": [
       {
-        "point": "claim to have done 完成不定式（claim to have seen monsters）",
+        "point": "一般现在时与一般过去时的被动语态",
         "refs": {
           "int": [
-            54
+            42
           ]
         }
       },
       {
-        "point": "被动 + 完成（stories told by seamen / it is now known that...）",
+        "point": "完成时与进行时的被动语态",
         "refs": {
           "int": [
-            45,
-            97
+            43
+          ]
+        }
+      },
+      {
+        "point": "客观报道句式：it is known that... 与 claim to have done",
+        "refs": {
+          "int": [
+            45
           ]
         }
       }
     ],
     "nce2-l83": [
       {
-        "point": "现在进行时表正在进行的变化（He is now retiring from political life）",
+        "point": "时态复习：一般现在、现在进行与现在完成时",
         "refs": {
           "int": [
-            1
+            3
           ]
         }
       },
       {
-        "point": "被动语态（Mr. Lane was defeated in the elections）",
+        "point": "时态复习：一般过去、过去进行与过去完成时",
+        "refs": {
+          "int": [
+            6
+          ]
+        }
+      },
+      {
+        "point": "被动语态：was defeated",
         "refs": {
           "int": [
             42
@@ -3498,33 +3799,33 @@
     ],
     "nce2-l84": [
       {
-        "point": "将来进行时（Who will be driving the buses next week?）",
+        "point": "一般将来时 will",
         "refs": {
           "int": [
-            24
+            21
           ]
         }
       },
       {
-        "point": "间接引语（The busmen have stated that the strike will continue）",
+        "point": "be going to 与 will 的对比",
         "refs": {
           "int": [
-            47
+            23
           ]
         }
       },
       {
-        "point": "be due to（The strike is due to begin on Tuesday）",
+        "point": "时间状语从句与 be due to 表预定",
         "refs": {
           "int": [
-            19
+            25
           ]
         }
       }
     ],
     "nce2-l85": [
       {
-        "point": "将来进行时（Mr. Page will be retiring next week）",
+        "point": "将来进行时 will be doing",
         "refs": {
           "int": [
             24
@@ -3532,26 +3833,33 @@
         }
       },
       {
-        "point": "现在完成时（I have just received a letter / he has been teaching...）",
+        "point": "将来完成进行时 will have been doing",
         "refs": {
           "int": [
-            7,
-            9
+            24
           ]
         }
       },
       {
-        "point": "-ing 分词短语（a letter informing me that...）",
+        "point": "时间状语从句中的现在完成时表将来完成",
         "refs": {
           "int": [
-            97
+            25
           ]
         }
       }
     ],
     "nce2-l86": [
       {
-        "point": "过去完成进行时（his companion had been water skiing for an hour）",
+        "point": "过去完成时 had done",
+        "refs": {
+          "int": [
+            15
+          ]
+        }
+      },
+      {
+        "point": "过去完成进行时 had been doing",
         "refs": {
           "int": [
             16
@@ -3559,7 +3867,7 @@
         }
       },
       {
-        "point": "as 时间从句（As the man tried to swing the speedboat round...）",
+        "point": "as 引导的时间从句",
         "refs": {
           "int": [
             116
@@ -3569,44 +3877,59 @@
     ],
     "nce2-l87": [
       {
-        "point": "过去进行时（I was travelling on the 8 o'clock train）",
+        "point": "间接引语：陈述句与 suggest that...",
         "refs": {
           "int": [
-            6
+            47
           ]
         }
       },
       {
-        "point": "被动语态（At the time the murder was committed）",
+        "point": "间接引语：疑问句的转述",
         "refs": {
           "int": [
-            42
+            48
+          ]
+        }
+      },
+      {
+        "point": "过去进行时与被动语态",
+        "refs": {
+          "int": [
+            6
           ]
         }
       }
     ],
     "nce2-l88": [
       {
-        "point": "被动 + 条件句（If they are not brought to the surface soon, they may...）",
+        "point": "第一条件句（真实可能发生的情况）",
         "refs": {
           "int": [
-            38,
-            42
+            38
           ]
         }
       },
       {
-        "point": "现在完成被动（Six men have been trapped in a mine）",
+        "point": "第二条件句（与现在事实相反的假设）",
         "refs": {
           "int": [
-            43
+            39
+          ]
+        }
+      },
+      {
+        "point": "第三条件句（与过去事实相反的假设）",
+        "refs": {
+          "int": [
+            40
           ]
         }
       }
     ],
     "nce2-l89": [
       {
-        "point": "should have + 过去分词，表示过去本该做而未做的遗憾/批评（artistes who should have appeared did not come；what he should have said）",
+        "point": "should have + 过去分词：本该做却没做",
         "refs": {
           "int": [
             34
@@ -3614,34 +3937,33 @@
         }
       },
       {
-        "point": "need not have + 过去分词，表示过去不必做却做了（Those who failed to get in need not have felt disappointed）",
+        "point": "need not have + 过去分词：其实不必做",
         "refs": {
           "int": [
-            32,
-            34
+            32
           ]
         }
       }
     ],
     "nce2-l90": [
       {
-        "point": "现在完成时（Fish and chips has always been a favourite dish）",
+        "point": "使役结构：have something done",
         "refs": {
           "int": [
-            7
+            46
           ]
         }
       },
       {
-        "point": "as 原因（as the oceans have been overfished）",
+        "point": "have to（必须）与 have 的不同用法",
         "refs": {
           "int": [
-            116
+            31
           ]
         }
       },
       {
-        "point": "比较级 more and more（more and more expensive）",
+        "point": "越来越……：more and more",
         "refs": {
           "int": [
             106
@@ -3651,7 +3973,15 @@
     ],
     "nce2-l91": [
       {
-        "point": "seem to be + -ing（a balloon which seemed to be making for the station）",
+        "point": "can、could 与 be able to",
+        "refs": {
+          "int": [
+            26
+          ]
+        }
+      },
+      {
+        "point": "manage to do：设法成功做到某事",
         "refs": {
           "int": [
             54
@@ -3659,15 +3989,7 @@
         }
       },
       {
-        "point": "定语从句 which（a balloon which seemed to be making for the station）",
-        "refs": {
-          "int": [
-            92
-          ]
-        }
-      },
-      {
-        "point": "间接引语，情态动词退一格 may→might（He said that someone might be spying on the station）",
+        "point": "间接引语 said that",
         "refs": {
           "int": [
             47
@@ -3677,19 +3999,26 @@
     ],
     "nce2-l92": [
       {
-        "point": "must have been 对过去的推测（It must have been about two in the morning）",
+        "point": "动名词（-ing）作宾语",
         "refs": {
           "int": [
-            28
+            53
           ]
         }
       },
       {
-        "point": "by + -ing 方式（by ringing the doorbell）",
+        "point": "by + -ing 表示方式",
         "refs": {
           "int": [
-            60,
-            128
+            60
+          ]
+        }
+      },
+      {
+        "point": "must have been 对过去的推测（It must have been about two in the morning）",
+        "refs": {
+          "int": [
+            28
           ]
         }
       }
@@ -3714,18 +4043,26 @@
     ],
     "nce2-l94": [
       {
-        "point": "被动 + 情态（children can be instructed in swimming）",
+        "point": "形容词 + 介词的固定搭配",
         "refs": {
           "int": [
-            43
+            131
           ]
         }
       },
       {
-        "point": "现在完成时（Experiments have proved that...）",
+        "point": "动词 + 介词的固定搭配",
         "refs": {
           "int": [
-            7
+            136
+          ]
+        }
+      },
+      {
+        "point": "情态动词 + 被动语态",
+        "refs": {
+          "int": [
+            43
           ]
         }
       }
@@ -3740,7 +4077,7 @@
         }
       },
       {
-        "point": "过去虚拟条件句 / 第三条件句（If I had been, I would not have been able to get home for lunch）",
+        "point": "第三条件句：过去没发生的事",
         "refs": {
           "int": [
             40
@@ -3750,7 +4087,7 @@
     ],
     "nce2-l96": [
       {
-        "point": "一般现在被动（A festival is held once a year in Japan）",
+        "point": "一般现在时被动",
         "refs": {
           "int": [
             42
@@ -3758,7 +4095,7 @@
         }
       },
       {
-        "point": "is said to 据说（the dead are said to return）",
+        "point": "据说结构 is said to",
         "refs": {
           "int": [
             45

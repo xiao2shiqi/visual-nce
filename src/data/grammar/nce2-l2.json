@@ -3,6 +3,49 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "now-often-always",
+      "title": "现在进行时与一般现在时（频度副词）",
+      "subtitle": "Present continuous and present simple 1",
+      "refUnit": 3,
+      "sections": [
+        {
+          "heading": "经常做的事 vs. 此刻正在做的事",
+          "body": "本课核心语法点是区分「经常性、习惯性的动作」（一般现在时）和「说话此刻正在进行的动作」（现在进行时）。一般现在时常搭配频度副词 never、sometimes、always、rarely 等；现在进行时则用 am/is/are + doing。",
+          "examples": [
+            {
+              "en": "I never get up early on Sundays.",
+              "zh": "星期天我从来不早起。",
+              "note": "一般现在时 + never，表示一贯如此的习惯"
+            },
+            {
+              "en": "'But I'm still having breakfast,' I said.",
+              "zh": "'但我还在吃早饭，'我说。",
+              "note": "现在进行时，表示说话那一刻正在进行的动作"
+            }
+          ]
+        },
+        {
+          "heading": "频度副词放在哪里",
+          "body": "never、sometimes、always、rarely 这类频度副词通常放在实义动词前面（如果句子里有 be 动词或助动词，则放在它们后面）。课文里出现了三句非常典型的用法：",
+          "examples": [
+            {
+              "en": "I never get up early on Sundays.",
+              "zh": "星期天我从来不早起。"
+            },
+            {
+              "en": "I sometimes stay in bed until lunchtime.",
+              "zh": "有时我会一直在床上躺到吃午饭的时间。"
+            },
+            {
+              "en": "'Do you always get up so late?",
+              "zh": "'你总是起得这么晚吗？",
+              "note": "疑问句里，always 放在主语 you 之后、实义动词 get up 之前"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "past-simple-narrative",
       "title": "一般过去时连贯叙事",
       "subtitle": "Past simple (I did)",
@@ -121,7 +164,7 @@
     {
       "id": "until-time",
       "title": "until 表示「直到……为止」",
-      "subtitle": "If / when / unless etc.",
+      "subtitle": "By and until / by the time...",
       "refUnit": 120,
       "sections": [
         {

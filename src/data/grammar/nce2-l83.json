@@ -3,39 +3,48 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
-      "id": "present-continuous-future",
-      "title": "现在进行时表变化",
-      "subtitle": "Present continuous (I am doing)",
-      "refUnit": 1,
+      "id": "review-of-present-tenses",
+      "title": "时态复习：一般现在、现在进行与现在完成时",
+      "subtitle": "Present continuous and present simple 1",
+      "refUnit": 3,
       "sections": [
         {
-          "heading": "什么时候用",
-          "body": "现在进行时（am/is/are + doing）不只能说「这一刻正在做的事」，也能说「已经在推进、正处于变化中」的事情。本课一开始就用它交代前首相退休这件正在发生的事：",
-          "examples": [
-            {
-              "en": "He is now retiring from political life",
-              "zh": "他现在正退出政治生涯"
-            }
-          ]
-        },
-        {
-          "heading": "结构：is/am/are + 动词-ing",
-          "body": "主语 + be 动词 + 动词的 -ing 形式。主语是第三人称单数 he，所以 be 动词用 is。一会儿听课文开头，留意这句的两个动词形式并不一样：",
+          "heading": "现在进行时（正退出）vs 现在完成时（已出国）vs 一般现在时（喜欢听）",
+          "body": "本课把多个时态放在同一个故事里对比：is now retiring 用现在进行时表示眼下正在发生的转变；has gone abroad / has retired 用现在完成时表示「已经产生的结果」；love 则用一般现在时表示一贯的情感：",
           "examples": [
             {
               "en": "He is now retiring from political life and has gone abroad.",
-              "zh": "他现在正退出政治生涯，出国了。",
-              "note": "is retiring 是进行时（正在推进的变化），has gone 是现在完成时（已经完成的动作），两者说的不是同一个时间点"
+              "zh": "他现在正退出政治生涯，出国了。"
+            },
+            {
+              "en": "He has retired from political life and gone to live abroad!",
+              "zh": "他已退出政治生涯，出国定居了！"
+            },
+            {
+              "en": "'I know,' answered Patrick,' but I love to hear you say it!'",
+              "zh": "'我知道，'帕特里克回答说，'但我喜欢听你这么说！'"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "review-of-past-tenses",
+      "title": "时态复习：一般过去、过去进行与过去完成时",
+      "subtitle": "Past continuous (I was doing)",
+      "refUnit": 6,
+      "sections": [
         {
-          "heading": "别理解成「这一秒正在办手续」",
-          "body": "retiring 不是说他此刻正坐在办公室签退休文件，而是「这件事正处在进行阶段」——这正是现在进行时用来描述趋势和状态变化的常见用法，跟表示动作的进行时是两回事。",
+          "heading": "用过去进行时交代背景，用过去完成时交代「在此之前」",
+          "body": "在讲过去的三天经历时，一般过去时（went / asked / told）推进事件；过去进行时（was just walking）描绘当时正在进行的画面；过去完成时（had gone abroad）则表示「在警察说话之前就已经出国了」：",
           "examples": [
             {
-              "en": "retiring from political life",
-              "zh": "退出政治生涯（这件事正在进行）"
+              "en": "The same policeman was just walking slowly past the entrance, when Patrick asked the same question.",
+              "zh": "同一个警察正慢慢走过门口，帕特里克又问了同样的问题。"
+            },
+            {
+              "en": "When he asked if Mr. Lane lived there, the policeman on duty told him that since his defeat, the ex-Prime Minister had gone abroad.",
+              "zh": "当他问莱恩先生是否住在那里时，值班警察告诉他，前首相落选后出国了。"
             }
           ]
         }
@@ -43,38 +52,21 @@
     },
     {
       "id": "passive-voice",
-      "title": "被动语态",
+      "title": "被动语态：was defeated",
       "subtitle": "Passive 1 (is done / was done)",
       "refUnit": 42,
       "sections": [
         {
-          "heading": "什么是被动语态",
-          "body": "主语不是动作的发出者，而是动作的承受者，这就是被动语态。构成很简单：be 动词 + 过去分词（比如 defeated）。整篇课文的起点就是这样一句被动句：",
+          "heading": "be defeated：在选举中被击败（落选）",
+          "body": "defeat 是及物动词（击败某人），说某人「落选、被击败」时要用被动语态 was defeated：",
           "examples": [
             {
               "en": "The former Prime Minister, Mr. Wentworth Lane, was defeated in the recent elections.",
               "zh": "前首相温特沃斯·莱恩先生在最近的选举中落选了。"
-            }
-          ]
-        },
-        {
-          "heading": "过去的被动：was/were + 过去分词",
-          "body": "说过去发生的被动的事，be 动词要用过去式 was（单数）或 were（复数），后面的动词还是过去分词，不用再变形。警察被问烦了之后重复的还是这个结构：",
-          "examples": [
+            },
             {
-              "en": "Mr.Lane was defeated in the elections.",
-              "zh": "莱恩先生在选举中落选了。"
-            }
-          ]
-        },
-        {
-          "heading": "为什么用被动，不说「大家打败了他」",
-          "body": "这句话想强调的是「莱恩落选了」这件事本身，谁投票、怎么投的不重要，所以干脆省掉施动者，用被动句把重点放在莱恩身上。这是被动语态最常见的用途：动作对象比动作发出者更重要的时候就用它。",
-          "examples": [
-            {
-              "en": "was defeated in the elections",
-              "zh": "在选举中落选了",
-              "note": "主动句 The voters defeated Mr. Lane 也对，但课文不关心是谁投的票"
+              "en": "'I told you yesterday and the day before yesterday,' he shouted, 'Mr. Lane was defeated in the elections.",
+              "zh": "'我昨天和前天都告诉你了，'他喊道，'莱恩先生在选举中落选了。"
             }
           ]
         }

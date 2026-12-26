@@ -3,10 +3,55 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "simple-past-narrative",
+      "title": "一般过去时：连贯叙事",
+      "subtitle": "Past simple (I did)",
+      "refUnit": 5,
+      "sections": [
+        {
+          "heading": "用一连串过去式推进故事",
+          "body": "第27课的核心语法是一般过去时（Simple Past）在记叙文中的连续使用。故事从头到尾按时间顺序展开，每一个已完成的动作都用动词过去式，节奏干脆利落：",
+          "examples": [
+            {
+              "en": "Late in the afternoon, the boys put up their tent in the middle of a field.",
+              "zh": "下午很晚的时候，男孩们在一块田的中央搭起了帐篷。",
+              "note": "put 的过去式仍为 put"
+            },
+            {
+              "en": "After a wonderful meal, they told stories and sang songs by the campfire.",
+              "zh": "吃过一顿美味的饭菜后，他们围在营火旁讲故事、唱歌。",
+              "note": "tell → told，sing → sang（不规则动词过去式）"
+            }
+          ]
+        },
+        {
+          "heading": "本课高频不规则动词过去式",
+          "body": "本课故事紧凑，集中出现了大量不规则动词过去式，尤其注意过去式与原形、过去分词的拼写和读音：",
+          "examples": [
+            {
+              "en": "The boys felt tired so they put out the fire and crept into their tent.",
+              "zh": "孩子们感到累了，于是熄灭了篝火，钻进了帐篷。",
+              "note": "feel → felt，creep → crept"
+            },
+            {
+              "en": "Their sleeping bags were warm and comfortable, so they all slept soundly.",
+              "zh": "他们的睡袋既暖和又舒适，所以他们都睡得很香。",
+              "note": "sleep → slept"
+            },
+            {
+              "en": "They all leapt out of their sleeping bags and hurried outside.",
+              "zh": "他们全都跳出睡袋，跑到帐篷外面。",
+              "note": "leap → leapt（亦可拼作 leaped）；find → found，wind → wound"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "compound-sentences-so-and",
       "title": "并列句：so 因果与 and 顺承",
-      "subtitle": "Joining sentences (so, and, but)",
-      "refUnit": 110,
+      "subtitle": "Joining sentences (and, but, so...)",
+      "refUnit": null,
       "sections": [
         {
           "heading": "so 连接因果关系：自然产生的结果",

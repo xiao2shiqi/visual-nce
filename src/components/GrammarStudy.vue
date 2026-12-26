@@ -7,7 +7,7 @@ interface Topic {
   id: string;
   title: string;
   subtitle: string;
-  refUnit: number;
+  refUnit?: number | null;
   sections: Section[];
 }
 

@@ -3,73 +3,68 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
-      "id": "gerunds-and-participle-modifiers",
-      "title": "介词后动名词与分词后置定语",
-      "subtitle": "Preposition + -ing / Participle modifiers",
-      "refUnit": 60,
+      "id": "a-an-and-the",
+      "title": "不定冠词 a/an 与定冠词 the",
+      "subtitle": "A/an and the",
+      "refUnit": 72,
       "sections": [
         {
-          "heading": "介词后面的动词必须变 -ing",
-          "body": "after 是介词，后面跟着一个动词时，动词必须加上 -ing 变成动名词。课文开头这句话就是现成例子：",
+          "heading": "初次泛指用 a/an，特指或最高级前用 the",
+          "body": "英语里的可数单数名词不能「裸奔」：第一次提到某样东西（泛指「一个/一支」）用 a 或 an；当双方都知道特指哪一个，或者出现最高级（the easiest）时，用定冠词 the：",
           "examples": [
             {
               "en": "After reading an article entitled 'Cigarette Smoking and Your Health' I lit a cigarette to calm my nerves.",
-              "zh": "读完一篇题为《吸烟与健康》的文章后，我点上一支烟来平静神经。",
-              "note": "after 是介词，后接动名词 reading；entitled 是过去分词，作后置定语修饰 article"
-            }
-          ]
-        },
-        {
-          "heading": "分词短语作后置定语修饰名词",
-          "body": "giving up smoking 紧跟在 someone 后面，充当后置定语，修饰「正在戒烟的某个人」：",
-          "examples": [
+              "zh": "读了一篇题为《吸烟与健康》的文章后，我点燃一支烟来镇定我的神经。",
+              "note": "article 以元音音素开头，用 an；cigarette 首次提到，用 a"
+            },
             {
-              "en": "I had all the usual symptoms of someone giving up smoking: a bad temper and an enormous appetite.",
-              "zh": "我有所有戒烟者常有的症状：坏脾气和大胃口。"
-            }
-          ]
-        },
-        {
-          "heading": "keep on doing：不断地重复做某事",
-          "body": "keep on 后面跟动名词，表示某种动作反复发生、停不下来：",
-          "examples": [
-            {
-              "en": "My friends kept on offering me cigarettes and cigars.",
-              "zh": "我的朋友们不断地向我递烟和雪茄。"
+              "en": "Anyway, as Brian pointed out, it is the easiest thing in the world to give up smoking.",
+              "zh": "不管怎样，正如布赖恩指出的那样，戒烟是世界上最容易的事情。",
+              "note": "形容词最高级 easiest 和独一无二的 world 前面都要用 the"
             }
           ]
         }
       ]
     },
     {
-      "id": "advanced-structures-l78",
-      "title": "高阶情感表达与形式主语",
-      "subtitle": "more than I could bear / It is the easiest thing to do",
-      "refUnit": 65,
+      "id": "zero-article",
+      "title": "零冠词（抽象名词与固定搭配）",
+      "subtitle": "The 3 (children / the children)",
+      "refUnit": 75,
       "sections": [
         {
-          "heading": "it was more than I could bear：超出心理极限（实在忍不住了）",
-          "body": "more than sb can/could bear 是地道的英语表达，字面是「超过了我能忍受的程度」，用于生动传神地表达欲望再也抑制不住的心理挣扎：",
+          "heading": "不可数抽象名词泛指时，不加冠词",
+          "body": "像 concentration（专心）、pleasure（愉快）、satisfaction（满足）这类表示抽象概念或情绪的不可数名词，泛指时前面不加任何冠词（即零冠词）：",
           "examples": [
             {
-              "en": "When my old friend Brian urged me to accept a cigarette, it was more than I could bear.",
-              "zh": "当我的老朋友布赖恩极力劝我接下一支烟时，我实在忍不住了。",
-              "note": "urge sb to do sth：极力劝说某人做某事；more than could bear：忍不住/受不了"
-            }
-          ]
-        },
-        {
-          "heading": "It is the + 最高级 + to do sth：形式主语句式",
-          "body": "It 充当形式主语，真正的主语是句末的不定式短语 to give up smoking。课文末尾马克·吐温式的幽默讽刺名句就出自这里：",
-          "examples": [
-            {
-              "en": "it is the easiest thing in the world to give up smoking.",
-              "zh": "戒烟是世界上最容易的事了。",
-              "note": "还原后：To give up smoking is the easiest thing in the world."
+              "en": "I smoked with concentration and pleasure as I was sure that this would be my last cigarette.",
+              "zh": "我全神贯注、心满意足地吸着烟，因为我确信这将是我最后一支烟。"
             },
             {
-              "en": "He himself has done it lots of times!",
-              "zh": "他自己就已经戒过很多次了！"
+              "en": "I took one guiltily, lit it and smoked with satisfaction.",
+              "zh": "我内疚地接了一支，点上抽了起来，心满意足。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gerunds-and-participle-modifiers",
+      "title": "介词后动名词与分词作定语",
+      "subtitle": "Preposition (in/for/about) + -ing",
+      "refUnit": 60,
+      "sections": [
+        {
+          "heading": "介词 after / on / of 后面的动词必须用 -ing",
+          "body": "英语中介词后面不能直接接动词原形，必须使用动名词（-ing 形式）。本课中 after、keep on、of 后面都接了动名词：",
+          "examples": [
+            {
+              "en": "My friends kept on offering me cigarettes and cigars.",
+              "zh": "我的朋友们不断给我香烟和雪茄。"
+            },
+            {
+              "en": "I had all the usual symptoms of someone giving up smoking: a bad temper and an enormous appetite.",
+              "zh": "我有戒烟者所有的常见症状：脾气暴躁，食欲大增。"
             }
           ]
         }

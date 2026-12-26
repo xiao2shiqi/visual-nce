@@ -3,6 +3,59 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "time-prepositions",
+      "title": "时间介词 on / at / in",
+      "subtitle": "At/on/in (time)",
+      "refUnit": 121,
+      "sections": [
+        {
+          "heading": "on + 具体的哪一天（或某天的早/中/晚）",
+          "body": "说到具体的某一天，或者某一天的早上/中午/晚上，用 on。它比笼统的 in the evening 更精确——in the evening 没说是哪天的晚上，on Wednesday evening 就锁定了是星期三这天。课文开头就是这个用法：",
+          "examples": [
+            {
+              "en": "On Wednesday evening, we went to the Town Hall.",
+              "zh": "星期三的晚上，我们去了市政厅。"
+            }
+          ]
+        },
+        {
+          "heading": "at + 精确的时间点",
+          "body": "说到一个具体的钟点，或者一个很确切的瞬间，用 at。听课文的时候留意一下，钟停下来的那一刻，还有大家反应过来的那一刻，用的都是 at：",
+          "examples": [
+            {
+              "en": "Fifteen minutes passed and then, at five to twelve, the clock stopped.",
+              "zh": "15分钟过去了，然后，在差5分12点的时候，大钟停了。"
+            },
+            {
+              "en": "At that moment, everybody began to laugh and sing.",
+              "zh": "就在那时，大家开始笑了起来，同时唱起了歌。"
+            }
+          ]
+        },
+        {
+          "heading": "in + 一段时间：表示「再过……之后」",
+          "body": "in 除了接年、月、季节，还可以接「一段时间」，表示「从现在（或当时）起再过多久」，常用来表示将来要发生的事。课文里「再过二十分钟」就是这个结构：",
+          "examples": [
+            {
+              "en": "It would strike twelve in twenty minutes' time.",
+              "zh": "再过20分钟，大钟将敲响12下。",
+              "note": "in twenty minutes' time = 20分钟之后"
+            }
+          ]
+        },
+        {
+          "heading": "说钟点还有个 past",
+          "body": "除了 on、at、in，报钟点的时候还常用 past，表示「过了几分」。课文里人群喊出来的那句话就是这么说的：",
+          "examples": [
+            {
+              "en": "It's two minutes past twelve!",
+              "zh": "已经12点02分了！"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "past-perfect",
       "title": "过去完成时",
       "subtitle": "Past perfect (I had done)",
@@ -36,48 +89,6 @@
               "en": "a large crowd of people had gathered under the Town Hall clock",
               "zh": "一大群人聚集在市政厅的大钟下面",
               "note": "换成 a large crowd of people gathered under the Town Hall clock 语法也对，但丢了「提前发生」的意思"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "time-prepositions",
-      "title": "时间介词 on / at",
-      "subtitle": "At/on/in (time)",
-      "refUnit": 121,
-      "sections": [
-        {
-          "heading": "on + 具体的哪一天",
-          "body": "说到具体的某一天，或者某一天的早上/中午/晚上，用 on。它比笼统的 in the evening 更精确——in the evening 没说是哪天的晚上，on Wednesday evening 就锁定了是星期三这天。课文开头就是这个用法：",
-          "examples": [
-            {
-              "en": "On Wednesday evening, we went to the Town Hall.",
-              "zh": "星期三的晚上，我们去了市政厅。"
-            }
-          ]
-        },
-        {
-          "heading": "at + 精确的时间点",
-          "body": "说到一个具体的钟点，或者一个很确切的瞬间，用 at。听课文的时候留意一下，钟停下来的那一刻，还有大家反应过来的那一刻，用的都是 at：",
-          "examples": [
-            {
-              "en": "Fifteen minutes passed and then, at five to twelve, the clock stopped.",
-              "zh": "15分钟过去了，然后，在差5分12点的时候，大钟停了。"
-            },
-            {
-              "en": "At that moment, everybody began to laugh and sing.",
-              "zh": "就在那时，大家开始笑了起来，同时唱起了歌。"
-            }
-          ]
-        },
-        {
-          "heading": "说钟点还有个 past",
-          "body": "除了 on 和 at，报钟点的时候还常用 past，表示「过了几分」。课文里人群喊出来的那句话就是这么说的：",
-          "examples": [
-            {
-              "en": "It's two minutes past twelve!",
-              "zh": "已经12点02分了！"
             }
           ]
         }

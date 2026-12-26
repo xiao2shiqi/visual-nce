@@ -3,6 +3,44 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "tense-review",
+      "title": "时态复习：一般现在、一般过去、过去进行与现在完成时",
+      "subtitle": "Present perfect and past 1",
+      "refUnit": 13,
+      "sections": [
+        {
+          "heading": "一般现在时与现在进行时：习惯 vs. 当前阶段",
+          "body": "描写人物一贯的性格或习惯（如总是借钱不还）用一般现在时；描写他当前阶段正在做的工作用现在进行时：",
+          "examples": [
+            {
+              "en": "He gets a good salary, but he always borrows money from his friends and never pays it back.",
+              "zh": "他的薪水很高，但他总是向朋友借钱，而且从不还。",
+              "note": "always / never + 一般现在时，表示习惯性行为"
+            },
+            {
+              "en": "Tony worked in a lawyer's office years ago, but he is now working at a bank.",
+              "zh": "托尼几年前在一家律师事务所工作，但他现在在一家银行工作。",
+              "note": "years ago 用一般过去时 worked；now 用现在进行时 is working"
+            }
+          ]
+        },
+        {
+          "heading": "现在完成时：从过去到现在从未发生",
+          "body": "表达「至今为止（从来没有）发生过某事」，用现在完成时 have/has + 过去分词：",
+          "examples": [
+            {
+              "en": "He has never borrowed money from me.",
+              "zh": "他从来没有向我借过钱。"
+            },
+            {
+              "en": "'I have never borrowed any money from you,' Tony said, 'so now you can pay for my dinner!'",
+              "zh": "'我从来没有向你借过钱，'托尼说，'所以现在你可以付我的晚餐钱了！'"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "past-continuous-when",
       "title": "过去进行时打断句",
       "subtitle": "Past continuous (I was doing)",
@@ -49,50 +87,6 @@
               "note": "while + was eating 铺背景，asked 是主线动作"
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "used-to",
-      "title": "used to 今昔对比",
-      "subtitle": "Used to (do)",
-      "refUnit": 18,
-      "sections": [
-        {
-          "heading": "used to 是什么",
-          "body": "used to 说的是「过去经常这样、但现在已经不是这样」的状态或习惯。构造很简单：used to + 动词原形，不随人称变化，谁用都一样。",
-          "examples": [
-            {
-              "en": "work → used to work",
-              "zh": "工作 → 过去常常工作／曾经工作"
-            }
-          ]
-        },
-        {
-          "heading": "本课的例子",
-          "body": "课文没有直接写 used to 这个词，但讲的正是这个意思：托尼几年前在律师事务所工作，现在已经换到银行了。「过去是一种情况，现在变了」，这就是 used to 最典型的使用场景。",
-          "examples": [
-            {
-              "en": "Tony worked in a lawyer's office years ago, but he is now working at a bank.",
-              "zh": "托尼几年前在一家律师事务所工作，但他现在在一家银行工作。",
-              "note": "如果用 used to 说，可以写成：Tony used to work in a lawyer's office."
-            }
-          ]
-        },
-        {
-          "heading": "否定和疑问",
-          "body": "否定是 didn't use to（这里 use 不加 -d），疑问是 Did ... use to。did 已经把「过去」表达出来了，后面的 use to 就不用再变形。",
-          "examples": [
-            {
-              "en": "use to → didn't use to / Did ... use to?",
-              "zh": "过去常……（否定／疑问形式）",
-              "note": "✗ He didn't used to work at a bank."
-            }
-          ]
-        },
-        {
-          "heading": "别和 be used to 搞混",
-          "body": "used to do 是「过去习惯做、现在不做了」；be used to doing 是「现在已经习惯了做某事」，意思完全不同，别看长得像就混用。 记忆锚点：used to work = 过去常常工作（现在不了）；be used to working = 现在已经习惯了工作。"
         }
       ]
     }

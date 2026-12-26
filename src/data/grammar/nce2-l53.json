@@ -118,12 +118,36 @@
         },
         {
           "heading": "by 引出「谁做的」",
-          "body": "被动句想交代动作的执行者，就在后面加 by。这个 by 不是必须的——如果执行者不重要或者说不清楚，完全可以省略。课文里蛇缠绕电线那句就没有 by，因为没必要说清是谁让它缠上去的：",
+          "body": "被动句想交代动作的执行者，就在后面加 by。这个 by 不是必须的——如果执行者不重要或者说不清楚，完全可以省略。课文里描述蛇残骸缠在电线上那句就没有用 by，因为重点在于状态而不是谁让它缠上去的：",
           "examples": [
             {
-              "en": "The snake then wound itself round the wires.",
-              "zh": "那条蛇随即缠绕在电线上。",
-              "note": "这句其实是主动句（wound itself），不是被动——留意区分"
+              "en": "He noticed the remains of a snake which was wound round the electric wires of a 16, 000-volt power line.",
+              "zh": "他发现了一条缠绕在16,000伏高压线电缆上的蛇的残骸。",
+              "note": "which was wound round... 是被动语态，省略了 by；注意后文 The snake then wound itself round the wires. 则是主动句"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "present-perfect-vs-past",
+      "title": "一般过去时 vs 现在完成时 & 现在完成进行时",
+      "subtitle": "Present perfect and past 1",
+      "refUnit": 13,
+      "sections": [
+        {
+          "heading": "三种时态在同一篇新闻里的分工",
+          "body": "本课清晰地展示了三种时态如何配合：开头用现在完成时（have put out）宣布结果，用现在完成进行时（have been trying）交代仍在持续的调查；而一讲到「昨天」「今天上午」的具体排查过程，就切换到一般过去时：",
+          "examples": [
+            {
+              "en": "Yesterday the firemen examined the ground carefully, but were not able to find any broken glass.",
+              "zh": "昨天消防队员们仔细检查了地面，但没有发现任何碎玻璃。",
+              "note": "Yesterday 标明过去时间，用一般过去时 examined / were"
+            },
+            {
+              "en": "This morning, however, a firemen accidentally discovered the cause.",
+              "zh": "然而今天上午，一个消防队员偶然发现了这场火灾的起因。",
+              "note": "说话时上午已成过去事件，用一般过去时 discovered"
             }
           ]
         }

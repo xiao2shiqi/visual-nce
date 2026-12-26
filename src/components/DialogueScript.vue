@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, watch, onMounted, onUnmounted, nextTick } from 'vue';
 import type { Segment } from '../types/lesson';
+import { lookupEudic } from '../utils/eudic';
 
 /**
  * DialogueScript 组件
@@ -103,22 +104,11 @@ const tokenize = (text: string) =>
 
 const isWordToken = (t: string) => /^[A-Za-z]/.test(t);
 
-// 查词：优先唤起本机欧路（eudic://），未安装时页面不会失焦，降级打开网页词典
-const lookupWord = (word: string) => {
-  const w = word.replace(/’/g, "'");
-  window.location.href = `eudic://dict/${encodeURIComponent(w)}`;
-  setTimeout(() => {
-    if (document.hasFocus()) {
-      window.open(`https://dict.eudic.net/dicts/en/${encodeURIComponent(w)}`, '_blank');
-    }
-  }, 1200);
-};
-
 const handleWordClick = (s: Segment, token: string, e: Event) => {
   // 盲听遮罩下不查词，让点击冒泡到外层做揭示
   if (isMasked(s)) return;
   e.stopPropagation();
-  lookupWord(token);
+  lookupEudic(token);
 };
 
 const handleCopy = (segment: Segment, event: Event) => {
@@ -372,7 +362,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="col-span-7">
+  <div>
     <!-- Section Title & Controls: 单行布局，高频的播放模式用分段控件，低频设置降级为小图标 -->
     <div class="flex flex-row items-center justify-between gap-3 mb-4">
       <div class="flex items-baseline gap-2 whitespace-nowrap min-w-0">

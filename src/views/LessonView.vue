@@ -5,7 +5,7 @@ import SceneViewer from '../components/SceneViewer.vue';
 import DialogueScript from '../components/DialogueScript.vue';
 import DonationModal from '../components/DonationModal.vue';
 import GrammarMap from '../components/GrammarMap.vue';
-import BackTranslation from '../components/BackTranslation.vue';
+import VocabList from '../components/VocabList.vue';
 import LearningPath from '../components/LearningPath.vue';
 import ShortcutHelp from '../components/ShortcutHelp.vue';
 import curriculum from '../data/curriculum.json';
@@ -22,12 +22,11 @@ const emit = defineEmits(['back', 'select-course']);
 const sceneViewerRef = ref<any>(null);
 const scriptRef = ref<any>(null);
 
-// 完整学习闭环（语法预习 + 回译挑战 + 学习动线）：NCE1、NCE2 全量开放（NCE3/4 暂无配套语法预习数据）
+// 完整学习闭环（语法预习 + 学习动线）：NCE1、NCE2 全量开放（NCE3/4 暂无配套语法预习数据）
 const hasFullLoop = (id: string) => id.startsWith('nce1-') || id.startsWith('nce2-');
 
 // 学习动线的引用与完成状态
 const grammarMapRef = ref<any>(null);
-const backTranslationRef = ref<any>(null);
 const completed = ref(false);
 const donationModalRef = ref<any>(null);
 
@@ -42,6 +41,19 @@ const STORAGE_KEYS = {
 
 // 旧版本另存了一份「已消化」（回译全对自动打勾），现已合并到同一份完成表
 const LEGACY_DIGESTED_KEY = 'nce-digested-lessons';
+
+type StudyTab = 'vocab' | 'grammar' | 'script';
+const activeTab = ref<StudyTab>('vocab');
+const vocabCount = ref(0);
+
+const onVocabLoaded = (count: number) => {
+  vocabCount.value = count;
+  if (count > 0) {
+    activeTab.value = 'vocab';
+  } else if (activeTab.value === 'vocab') {
+    activeTab.value = 'script';
+  }
+};
 
 const readCompleted = (): Set<string> => {
   try {
@@ -505,6 +517,7 @@ const stopMonitoring = () => {
 };
 
 const handleSegmentClick = (segment: any) => {
+  activeTab.value = 'script';
   const audioPlayer = sceneViewerRef.value?.audioPlayerRef;
   if (!audioPlayer) return;
 
@@ -814,13 +827,14 @@ onUnmounted(() => {
       <LearningPath
         v-if="hasFullLoop(lessonData.id)"
         :completed="completed"
-        @open-grammar="grammarMapRef?.openStudy()"
-        @open-challenge="backTranslationRef?.open()"
+        @open-vocab="activeTab = 'vocab'"
+        @open-grammar="activeTab = 'grammar'; grammarMapRef?.openStudy()"
+        @open-script="activeTab = 'script'"
         @toggle-complete="toggleCompleted"
       />
 
       <div class="grid grid-cols-12 gap-8 lg:gap-10">
-        <!-- 左栏：播放器 + 快捷键 + 语法地图，整体吸顶 -->
+        <!-- 左栏：播放器 + 快捷键，整体吸顶 -->
         <div class="col-span-5 sticky top-20 self-start">
         <SceneViewer
           ref="sceneViewerRef"
@@ -843,32 +857,68 @@ onUnmounted(() => {
           @play="isPlaying = true"
           @pause="isPlaying = false"
         />
-        <GrammarMap ref="grammarMapRef" :lesson-id="lessonData.id" />
         </div>
 
-        <DialogueScript
-          ref="scriptRef"
-          :segments="lessonData.segments"
-          :active-segment-id="activeSegmentId"
-          v-model:play-mode="playMode"
-          v-model:playback-rate="playbackRate"
-          v-model:show-translation="showTranslation"
-          v-model:blind-mode="blindMode"
-          :playback-rates="playbackRates"
-          :is-playing="isPlaying"
-          @segment-click="handleSegmentClick"
-        />
-      </div>
+        <!-- 右栏：学习 Tab（核心单词 → 核心语法 → 课文对话） -->
+        <div class="col-span-7">
+          <div class="inline-flex items-center gap-1 p-1 mb-5 rounded-xl bg-raised border border-line">
+            <button
+              v-if="vocabCount > 0"
+              type="button"
+              @click="activeTab = 'vocab'"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
+              :class="activeTab === 'vocab'
+                ? 'bg-btn text-btn-fg shadow-xs'
+                : 'text-ink-soft hover:text-ink'"
+            >
+              <span>核心单词</span>
+              <span class="font-mono text-[10px] opacity-75">{{ vocabCount }}</span>
+            </button>
+            <button
+              type="button"
+              @click="activeTab = 'grammar'"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+              :class="activeTab === 'grammar'
+                ? 'bg-btn text-btn-fg shadow-xs'
+                : 'text-ink-soft hover:text-ink'"
+            >
+              核心语法
+            </button>
+            <button
+              type="button"
+              @click="activeTab = 'script'"
+              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
+              :class="activeTab === 'script'
+                ? 'bg-btn text-btn-fg shadow-xs'
+                : 'text-ink-soft hover:text-ink'"
+            >
+              课文对话
+            </button>
+          </div>
 
-      <!-- 回译挑战：选做的输出练习，不参与完成标记 -->
-      <div v-if="hasFullLoop(lessonData.id)" class="mt-10 max-w-xl mx-auto text-center animate-fade-in">
-        <BackTranslation
-          ref="backTranslationRef"
-          :lesson-title="lessonData.title"
-          :segments="lessonData.segments"
-          @replay-segment="handleSegmentClick"
-          class="!mt-0 !py-3 !text-sm !rounded-xl"
-        />
+          <div v-show="activeTab === 'vocab' && vocabCount > 0">
+            <VocabList :lesson-id="lessonData.id" @loaded="onVocabLoaded" @next="activeTab = 'grammar'" />
+          </div>
+
+          <div v-show="activeTab === 'grammar'">
+            <GrammarMap ref="grammarMapRef" :lesson-id="lessonData.id" @next="activeTab = 'script'" />
+          </div>
+
+          <div v-show="activeTab === 'script'">
+            <DialogueScript
+              ref="scriptRef"
+              :segments="lessonData.segments"
+              :active-segment-id="activeSegmentId"
+              v-model:play-mode="playMode"
+              v-model:playback-rate="playbackRate"
+              v-model:show-translation="showTranslation"
+              v-model:blind-mode="blindMode"
+              :playback-rates="playbackRates"
+              :is-playing="isPlaying"
+              @segment-click="handleSegmentClick"
+            />
+          </div>
+        </div>
       </div>
 
       <!-- Quick Navigation -->

@@ -3,6 +3,51 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "present-simple-vs-continuous",
+      "title": "一般现在时 vs 现在进行时 & 状态动词",
+      "subtitle": "Present continuous and present simple 2",
+      "refUnit": 4,
+      "sections": [
+        {
+          "heading": "常态/习惯 vs 此时此刻正在发生",
+          "body": "本课核心语法是对比「一般现在时」和「现在进行时」：描写身份、习惯、普遍看法时用一般现在时（am, paint, tells）；描写说话那一刻正在进行的动作时用现在进行时（are doing, am hanging）：",
+          "examples": [
+            {
+              "en": "I am an art student and I paint a lot of pictures.",
+              "zh": "我是个学艺术的学生，画了很多画。",
+              "note": "一般现在时表示长期的身份与经常性动作"
+            },
+            {
+              "en": "'What are you doing?' she asked. 'I'm hanging this picture on the wall,' I answered.",
+              "zh": "'你在干什么？'她问。'我正把这幅画挂到墙上，'我回答说。",
+              "note": "现在进行时表示说话时正在进行的动作"
+            }
+          ]
+        },
+        {
+          "heading": "状态动词（think, understand, like, notice, appreciate）一般不用进行时",
+          "body": "表示心理活动、情感态度或感官认知的动词（如 think、understand、like、notice、appreciate），描述的是状态而非具体动作，因此通常只用一般现在时，不用进行时（✗ I am understanding / I am liking）：",
+          "examples": [
+            {
+              "en": "Many people pretend that they understand modern art.",
+              "zh": "很多人假装他们懂现代艺术。",
+              "note": "understand 表示认知状态，不用 are understanding"
+            },
+            {
+              "en": "We like them in the same way that we like pretty curtain material.",
+              "zh": "我们喜欢它们就像我们喜欢漂亮的窗帘布一样。",
+              "note": "like 表示喜好状态，不用 are liking"
+            },
+            {
+              "en": "I think that young children often appreciate modern pictures better than anyone else. They notice more.",
+              "zh": "我认为小孩子往往比任何人都更能欣赏现代画。他们观察得更多。",
+              "note": "think（认为）、appreciate（欣赏）、notice（注意到）均用一般现在时"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "object-clauses",
       "title": "宾语从句",
       "subtitle": "Questions 2 (Do you know where...?)",

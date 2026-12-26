@@ -3,87 +3,84 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
-      "id": "past-perfect",
-      "title": "过去完成时 had done",
-      "subtitle": "Past perfect (I had done)",
-      "refUnit": 15,
+      "id": "present-continuous-and-simple-present",
+      "title": "现在进行时与一般现在时",
+      "subtitle": "Present continuous and present simple 1",
+      "refUnit": 3,
       "sections": [
         {
-          "heading": "什么时候用过去完成时",
-          "body": "过去完成时说的是「在过去的某个时间点之前，事情就已经做完了」。这一课几位大明星乔装打扮去河边野餐，故事里不少动作都发生在警长出现之前：他们先化好装、搬好食物、安顿好自己，然后那个陌生人——也就是警长——才登场。这些「先做完」的事，作者都用 had done 来交代。",
+          "heading": "一般现在时：表常态、习惯与普遍事实",
+          "body": "本课的叙述背景是过去，但人物对话里大量使用一般现在时，用来表达当下的身份、常态习惯或客观事实：",
           "examples": [
             {
-              "en": "Dressed in dark glasses and old clothes, they had taken special precautions so that no one should recognize them.",
-              "zh": "他们戴着墨镜，穿着旧衣服，采取了特别的预防措施以使人们不会认出他们来。"
+              "en": "'This is a wonderful place for a picnic,' said Gloria Gleam.",
+              "zh": "'这是野餐的好地方，'格洛里亚·格利姆说。"
+            },
+            {
+              "en": "Why don't we come more often?",
+              "zh": "我们为什么不常来呢？",
+              "note": "表经常性、习惯性的动作，用一般现在时"
+            },
+            {
+              "en": "But as they soon discovered, disguises can sometimes be too perfect.",
+              "zh": "但他们很快就发现，伪装有时候也可能过于完美。"
             }
           ]
         },
         {
-          "heading": "结构：had + 过去分词",
-          "body": "过去完成时的样子是 had 加上动词的过去分词（done），不管主语是单数还是复数，had 都不变。课文里 Rockwall 和 Merlin 这两位演员，「搬篮子」这件事发生在大家安顿下来之前，所以用了 had carried 这个完成式，表示「早就搬好了」。",
+          "heading": "对比现在进行时：此刻正在发生的动作",
+          "body": "一般现在时讲的是「平时怎么样 / 一贯如此」，而现在进行时（be + doing）讲的是「说话这一刻正在发生、还没结束的动作」。注意把两者和下面讲的「状态动词」区分开：",
           "examples": [
             {
-              "en": "Meanwhile, two other actors Rockwall Slinger and Merlin Greeves, had carried two large food baskets to a shady spot under some trees.",
-              "zh": "与此同时，另外两位演员罗克沃尔·斯林格和梅林·格里夫斯把两个大食品篮子搬到了树荫下的一个阴凉处。"
-            }
-          ]
-        },
-        {
-          "heading": "和一般过去时配合：先发生的用 had done",
-          "body": "课文最典型的一句：当他们都舒舒服服坐好了（先发生，用 had made），一个陌生人才出现（后发生，用一般过去时 appeared）。两个动作一前一后，先完成的那个用过去完成时，时间线就一目了然——这是过去完成时最常见的用法。",
-          "examples": [
-            {
-              "en": "When they had all made themselves comfortable, a stranger appeared.",
-              "zh": "当他们都舒舒服服地坐好后，一个陌生人出现了。"
-            }
-          ]
-        },
-        {
-          "heading": "为什么这里非用 had done 不可",
-          "body": "如果先后的动作都用一般过去时，听众就分不清到底哪件事在前。给先发生的动作打上「早已完成」的 had done 标记，读起来时间先后清清楚楚。听课文时留意这种「先……再……」的语气，正是过去完成时的精髓——也正是这群明星「先精心伪装，后败露身份」这个故事的节奏。",
-          "examples": [
-            {
-              "en": "When they had all made themselves comfortable, a stranger appeared.",
-              "zh": "当他们都舒舒服服地坐好后，一个陌生人出现了。"
+              "en": "It says \"No Camping\" -- in case you can't read!",
+              "zh": "上面写着\"禁止露营\"——以防你们不识字！",
+              "note": "告示牌上「写着」什么，英语用一般现在时 It says...，不用 It is saying..."
             }
           ]
         }
       ]
     },
     {
-      "id": "participle-clauses",
-      "title": "过去分词短语作状语",
-      "subtitle": "Participle clauses (-ing/-ed clauses)",
-      "refUnit": 68,
+      "id": "state-verbs",
+      "title": "状态动词（通常不用于进行时）",
+      "subtitle": "Present continuous and present simple 2",
+      "refUnit": 4,
       "sections": [
         {
-          "heading": "什么是过去分词短语作状语",
-          "body": "课文开头那一句很特别：Dressed in dark glasses and old clothes… ——这不是一个完整的句子，而是用一个过去分词短语先描绘出几位明星的打扮，再接上主句。这种结构就是「过去分词短语作状语」，相当于中文「戴着墨镜、穿着旧衣服，（他们）……」，先给你一幅画面，再讲故事。",
+          "heading": "表示状态、感官、认知的动词只用一般时",
+          "body": "像 be、see、know、like、want、believe 这类表示「状态或感官」的动词，即使表示「此时此刻」，通常也不用进行时，而是直接用一般现在时：",
+          "examples": [
+            {
+              "en": "Do you see that notice?",
+              "zh": "你们看到那个告示了吗？",
+              "note": "✗ Are you seeing that notice?（see 表示「看见」时不用进行时）"
+            },
+            {
+              "en": "I'm sheriff here.",
+              "zh": "我是这里的警长。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "past-perfect",
+      "title": "过去完成时 had done",
+      "subtitle": "Past perfect (I had done)",
+      "refUnit": 15,
+      "sections": [
+        {
+          "heading": "「过去的过去」：先做完的事用 had done",
+          "body": "在讲过去的故事时，如果要回溯「在这之前已经完成」的动作，就用 had + 过去分词。本课有多处用过去完成时交代演员们提前做好的准备：",
           "examples": [
             {
               "en": "Dressed in dark glasses and old clothes, they had taken special precautions so that no one should recognize them.",
               "zh": "他们戴着墨镜，穿着旧衣服，采取了特别的预防措施以使人们不会认出他们来。"
-            }
-          ]
-        },
-        {
-          "heading": "分词的主语要和主句对上号",
-          "body": "用这种分词短语时，分词的逻辑主语必须和主句主语一致。课文里 Dressed in… 后面紧接的就是 they，说明被套上这身行头的正是这群演员，前后主语一致，句子才站得住。也正因为如此，他们「伪装得太完美」，警长才彻底认不出他们来。",
-          "examples": [
+            },
             {
-              "en": "Dressed in dark glasses and old clothes, they had taken special precautions so that no one should recognize them.",
-              "zh": "他们戴着墨镜，穿着旧衣服，采取了特别的预防措施以使人们不会认出他们来。",
-              "note": "这里的 they 既指 Dressed 的逻辑主语，也是主句 they had taken 的主语，两者必须是同一群人。"
-            }
-          ]
-        },
-        {
-          "heading": "为什么要倒着放在句首",
-          "body": "把 Dressed in… 放在句首而不是写成 they were dressed in…，是为了先给你一个镜头：一群人戴着墨镜、穿着破衣服，再告诉你他们做了什么。这种顺序更有画面感，也为后文「伪装太完美」的讽刺埋下伏笔——他们越像普通游客，警长越不可能想到眼前这帮人就是大红大紫的明星。",
-          "examples": [
-            {
-              "en": "Dressed in dark glasses and old clothes, they had taken special precautions so that no one should recognize them.",
-              "zh": "他们戴着墨镜，穿着旧衣服，采取了特别的预防措施以使人们不会认出他们来。"
+              "en": "When they had all made themselves comfortable, a stranger appeared.",
+              "zh": "当他们都舒舒服服地坐好后，一个陌生人出现了。",
+              "note": "先「坐好」（had made），然后陌生人才「出现」（appeared）"
             }
           ]
         }

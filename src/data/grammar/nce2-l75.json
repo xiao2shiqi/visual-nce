@@ -3,70 +3,97 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
-      "id": "participles-and-perception",
-      "title": "分词伴随状语与感官动词",
-      "subtitle": "-ing clauses & hear sb doing",
-      "refUnit": 68,
+      "id": "simple-past",
+      "title": "一般过去时",
+      "subtitle": "Past simple (I did)",
+      "refUnit": 5,
       "sections": [
         {
-          "heading": "现在分词作伴随状语：两个动作同时进行",
-          "body": "主语在做主要动作的同时，顺带进行另一个次要动作，英语常用现在分词（-ing）短语挂在句末充当伴随状语。课文中母亲把孩子放进箱子、同时给他们盖衣服的动人画面，就是标准范例：",
+          "heading": "用一般过去时按时间顺序推进故事",
+          "body": "一般过去时是英语讲故事最基本的时态：把过去某个时间点发生的一连串动作按先后顺序摆出来。规则动词加 -ed，不规则动词需要单独记忆（如 fly → flew, lie → lay, know → knew, grow → grew）：",
           "examples": [
             {
-              "en": "she turned a suitcase into a bed and put the children inside it, covering them with all the clothes she could find.",
-              "zh": "她把一个手提箱变成了床，把孩子们放进去，用她能找到的所有衣服盖在孩子们身上。",
-              "note": "covering them with... 是现在分词短语，作伴随状语，逻辑主语是前面的 she"
+              "en": "When a light passenger plane flew off course some time ago, it crashed in the mountains and its pilot was killed.",
+              "zh": "不久前，一架轻型客机偏离了航线，在山区坠毁，飞行员丧生。"
+            },
+            {
+              "en": "Snow lay thick on the ground.",
+              "zh": "地上积满了厚厚的雪。",
+              "note": "lie（平放、处于）的过去式是 lay，注意不要和 lay（放置，过去式 laid）混淆"
+            },
+            {
+              "en": "When it grew dark, she turned a suitcase into a bed and put the children inside it, covering them with all the clothes she could find.",
+              "zh": "天黑下来时，她把一个手提箱变成了床，把孩子们放进去，用她能找到的所有衣服盖在孩子们身上。"
             }
           ]
         },
         {
-          "heading": "感官动词 hear + 宾语 + -ing：听到动作正在进行",
-          "body": "hear、see、watch 这类感官动词，后面接「宾语 + 动词 -ing」，强调在某一瞬间亲耳听到或亲眼看到某个动作正在发生：",
+          "heading": "连贯动作：先想出主意，再踩出信号",
+          "body": "连续发生的动作全部用一般过去时，听起来干脆利落：",
           "examples": [
             {
-              "en": "Early next morning, she heard planes passing overhead",
-              "zh": "第二天一大早，她听到飞机从头顶飞过",
-              "note": "hear planes passing：听到飞机正隆隆飞过"
+              "en": "Then she had an idea. She stamped out the letters 'SOS' in the snow.",
+              "zh": "然后她想出了一个主意。她在雪地里踩出了'SOS'这几个字母。"
+            },
+            {
+              "en": "Fortunately, a pilot saw the signal and sent a message by radio to the nearest town.",
+              "zh": "幸运的是，一个飞行员看到了这个信号，用无线电向最近的城镇发了一条消息。"
             }
           ]
         }
       ]
     },
     {
-      "id": "advanced-narrative-patterns",
-      "title": "高级叙事句式与极限表达",
-      "subtitle": "It was not long before... / as near as she could",
-      "refUnit": 110,
+      "id": "participles-and-perception",
+      "title": "分词伴随状语与感官动词",
+      "subtitle": "-ing clauses (Feeling tired, I went to bed)",
+      "refUnit": 68,
       "sections": [
         {
-          "heading": "经典句型：It was not long before...（没过多久……就发生了）",
-          "body": "叙事文在交代高潮结局时，常用这个固定句型代替枯燥的 Soon，行文节奏既紧凑又富于戏剧张力：",
+          "heading": "主句动作 + 逗号 + doing，表示同时进行的伴随动作",
+          "body": "一个人同时做两件事时，可以把第二件事变成 -ing 分词短语放在主句后面，省去 and：",
+          "examples": [
+            {
+              "en": "When it grew dark, she turned a suitcase into a bed and put the children inside it, covering them with all the clothes she could find.",
+              "zh": "天黑下来时，她把一个手提箱变成了床，把孩子们放进去，用她能找到的所有衣服盖在孩子们身上。"
+            }
+          ]
+        },
+        {
+          "heading": "hear / see somebody doing：看到或听到某事正在发生",
+          "body": "感官动词 hear / see 后面接宾语再加 -ing，表示亲眼看到或亲耳听到动作「正在进行」：",
+          "examples": [
+            {
+              "en": "Early next morning, she heard planes passing overhead and wondered how she could send a signal.",
+              "zh": "第二天一大早，她听到飞机从头顶飞过，不知道怎样才能发出一个信号。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comparison-as-as",
+      "title": "同级比较与叙事句式",
+      "subtitle": "Comparison 3 (as...as / than)",
+      "refUnit": 107,
+      "sections": [
+        {
+          "heading": "as + 形容词/副词 + as sb. could：尽可能……",
+          "body": "as ... as one can/could 是非常地道的极限表达，意思是「尽可能地……」：",
+          "examples": [
+            {
+              "en": "The woman kept as near as she could to the children and even tried to get into the case herself, but it was too small.",
+              "zh": "那位妇女尽量靠近孩子们，甚至想自己钻进箱子里，但箱子太小了。"
+            }
+          ]
+        },
+        {
+          "heading": "It was not long before...：没过多久就……",
+          "body": "这个经典句型用来表示「不久之后，某事就发生了」，非常适合用在故事收尾或转折处：",
           "examples": [
             {
               "en": "It was not long before a helicopter arrived on the scene to rescue the survivors of the plane crash.",
-              "zh": "没过多久，一架直升机就飞到了现场，营救坠机事故中的幸存者。"
-            }
-          ]
-        },
-        {
-          "heading": "as + 形容词/副词 + as sb could：尽最大可能",
-          "body": "表达「尽可能地……」，as... as 中间夹副词 near，后接 主语 + could：",
-          "examples": [
-            {
-              "en": "The woman kept as near as she could to the children",
-              "zh": "那位妇女尽量靠拢孩子们",
-              "note": "过去时态用 could，不能用 can"
-            }
-          ]
-        },
-        {
-          "heading": "特殊疑问词引导的宾语从句：疑问词 + 主谓陈述语序",
-          "body": "wonder 后面接特殊疑问词（how），从句必须恢复陈述句语序（how + she + could...）：",
-          "examples": [
-            {
-              "en": "and wondered how she could send a signal.",
-              "zh": "她琢磨着自己怎样才能发出一个信号。",
-              "note": "✗ wondered how could she send a signal（从句切勿倒装）"
+              "zh": "不久，一架直升机飞到了现场，营救坠机事故中的幸存者。"
             }
           ]
         }

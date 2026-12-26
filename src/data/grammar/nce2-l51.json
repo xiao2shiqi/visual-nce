@@ -3,6 +3,44 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "past-simple-vs-present-perfect",
+      "title": "一般过去时（与现在完成时对比）",
+      "subtitle": "Present perfect and past 1",
+      "refUnit": 13,
+      "sections": [
+        {
+          "heading": "有明确过去时间，必须用一般过去时",
+          "body": "本课第一句先用现在完成时 has always been 说「一直以来都很胖」（持续到现在的状态），紧接着后面出现具体的过去时间状语 a week ago、Yesterday，就全部切换成一般过去时：",
+          "examples": [
+            {
+              "en": "My friend, Hugh, has always been fat, but things got so bad recently that he decided to go on a diet.",
+              "zh": "我的朋友休一直很胖，但最近情况变得很糟糕，以至于他决定节食。",
+              "note": "has always been（延续至今）→ got / decided（过去发生的具体动作）"
+            },
+            {
+              "en": "He began his diet a week ago.",
+              "zh": "一个星期前他开始节食。",
+              "note": "看到 a week ago、yesterday 等明确过去时间，不能用现在完成时"
+            }
+          ]
+        },
+        {
+          "heading": "连续叙述过去发生的动作",
+          "body": "当回忆昨天去拜访休的经过时，一连串动作（按门铃、领进门、藏包裹、微笑、放到桌上）全部使用一般过去时，推动故事情节向前发展：",
+          "examples": [
+            {
+              "en": "Yesterday I paid him a visit.",
+              "zh": "昨天我去看望了他。"
+            },
+            {
+              "en": "He led me into his room and hurriedly hid a large parcel under his desk.",
+              "zh": "他把我领进房间，慌忙把一个大包藏在书桌下面。"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "present-perfect-always",
       "title": "现在完成时：一直以来",
       "subtitle": "Present perfect 1 (I have done)",

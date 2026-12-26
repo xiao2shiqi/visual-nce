@@ -3,6 +3,51 @@
   "note": "本页讲解为本站原创编写，例句取自本课课文。建议先看完这里再去听课文，听的时候你会「对上号」。想系统深入，可翻《剑桥中级英语语法》对应 Unit。",
   "topics": [
     {
+      "id": "articles-and-quantifiers",
+      "title": "冠词与不定限定词 (a/an, the, some, any)",
+      "subtitle": "A/an and the / Some and any",
+      "refUnit": 72,
+      "sections": [
+        {
+          "heading": "泛指首次提及 vs 特指已知事物：a/an 与 the",
+          "body": "本课核心语法是冠词与限定词的搭配。第一次提到某个人或物（单数可数名词）用不定冠词 a/an；再次提到或双方都知道是哪一个时，换成定冠词 the；专有河流名称前习惯加 the（the Wayle）：",
+          "examples": [
+            {
+              "en": "The Wayle is a small river that cuts across the park near my home.",
+              "zh": "威尔河是一条小河，它穿过我家附近的公园。",
+              "note": "The Wayle（河流名加 the），a small river（泛指一条小河），the park（特指我家附近那个公园）"
+            },
+            {
+              "en": "Suddenly, one of the children kicked a ball very hard and it went towards a passing boat.",
+              "zh": "突然，一个孩子狠踢了一脚球，球飞向一只划过来的小船。",
+              "note": "a ball、a passing boat 都是首次出现，用 a"
+            },
+            {
+              "en": "Some people on the bank called out to the man in the boat, but he did not hear them.",
+              "zh": "河边一些人对着船上的人高喊，但他没有听到。",
+              "note": "前文已经提过小船和河岸，这里特指那只船（the boat）、船上的人（the man）"
+            }
+          ]
+        },
+        {
+          "heading": "复数泛指「一些」：肯定句用 some，否定/疑问句用 any",
+          "body": "修饰复数可数名词或不可数名词表示「一些」时，肯定句用 some，否定句或疑问句用 any：",
+          "examples": [
+            {
+              "en": "Some children were playing games on the bank and there were some people rowing on the river.",
+              "zh": "一些孩子们在河边玩耍，河面上有些人在划船。",
+              "note": "肯定句用 some children / some people"
+            },
+            {
+              "en": "I turned to look at the children, but there weren't any in sight: they had all run away!",
+              "zh": "我转过头去看那些孩子，但一个也不见了，他们全都跑了！",
+              "note": "否定句 there weren't any 中用 any（不能用 some）"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "past-continuous-background",
       "title": "过去进行时铺垫背景 + 一般过去时打断",
       "subtitle": "Past continuous (I was doing)",
@@ -41,7 +86,7 @@
         },
         {
           "heading": "后续动作都用一般过去时",
-          "body": "打断之后，一连串动作——called out、struck、turned、laughed、threw——清一色一般过去时，因为它们都是一个个已经完成的动作。通篇只有开头的 were playing / were rowing 在当『背景』，其余全是『事件』。这就是『过去进行时铺背景 + 一般过去时讲故事』的经典搭配，剑桥 Unit 6 专门讲这个。",
+          "body": "打断之后，一连串动作——called out、struck、turned、laughed、threw——清一色一般过去时，因为它们都是一个个已经完成的动作。通篇只有开头的 were playing 在当『背景』（there were some people rowing 则是「there be + 名词 + 现在分词」描绘画面），其余全是『事件』。这就是『过去进行时铺背景 + 一般过去时讲故事』的经典搭配，剑桥 Unit 6 专门讲这个。",
           "examples": [
             {
               "en": "Some people on the bank called out to the man in the boat, but he did not hear them.",
