@@ -1,10 +1,6 @@
 # xiao27 设计规范
 
-> 这份规范适用于 **xiao27 名下所有个人网站与作品**（xiao27.com、nce.xiao27.com、
-> shadowing.xiao27.com 以及以后新建的项目）。新项目开工前先读这一页。
->
-> 唯一真源在 `xiao27-hub/brand/`，其他项目用 `npm run sync:brand` 同步，
-> 不要在子项目里直接改 `brand.css`。
+> 这份规范适用于 **Visual NCE（nce.xiao27.com）** 的全部界面与组件。修改 UI 前先读这一页。
 
 ## 一、主题：只有三种，必须全支持
 
