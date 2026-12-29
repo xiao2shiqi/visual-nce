@@ -1,19 +1,23 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from 'vue';
+import { ref, onMounted, onUnmounted, defineAsyncComponent } from 'vue';
 import HomeView from './views/HomeView.vue';
-import LessonView from './views/LessonView.vue';
 import curriculum from './data/curriculum.json';
+import { prefetchLesson } from './utils/lessonCache';
 
-// 从 curriculum 中通过 lessonId 查找课程对象和所属 bookId
-const findLesson = (lessonId: string) => {
-  for (const book of curriculum.books) {
-    const lesson = book.lessons.find((l: any) => l.id === lessonId);
-    if (lesson) return { lesson, bookId: book.id };
+const loadLessonViewChunk = () => import('./views/LessonView.vue');
+const LessonView = defineAsyncComponent(loadLessonViewChunk);
+
+// 从 curriculum 中通过 lessonId 查找课程对象和所属 bookId（构建 O(1) Map 替代每次双重循环）
+const lessonMap = new Map<string, { lesson: any; bookId: string }>();
+const BOOK_IDS: string[] = [];
+for (const book of curriculum.books) {
+  BOOK_IDS.push(book.id);
+  for (const lesson of book.lessons) {
+    lessonMap.set(lesson.id, { lesson, bookId: book.id });
   }
-  return null;
-};
+}
 
-const BOOK_IDS = curriculum.books.map(b => b.id);
+const findLesson = (lessonId: string) => lessonMap.get(lessonId) ?? null;
 
 // 解析 hash：#nce1-l1 → 课程页；#nce2 → 首页对应册；其他 → 首页
 const parseHash = () => {
@@ -67,18 +71,7 @@ const handleSelectCourse = (payload: any) => {
     window.location.hash = payload.id;
   }
   currentView.value = 'lesson';
-};
-
-// 手机误入提示（本站不做移动端适配，见 CLAUDE.md）
-const showMobileNotice = ref(
-  window.innerWidth < 820 &&
-  window.matchMedia('(pointer: coarse)').matches &&
-  !sessionStorage.getItem('vnce_mobile_notice_dismissed')
-);
-
-const dismissMobileNotice = () => {
-  showMobileNotice.value = false;
-  sessionStorage.setItem('vnce_mobile_notice_dismissed', '1');
+  window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
 };
 
 const handleBackToHome = () => {
@@ -94,6 +87,27 @@ const onHashChange = () => restoreFromHash();
 onMounted(() => {
   restoreFromHash();
   window.addEventListener('hashchange', onHashChange);
+
+  // 首屏空闲后静默预热 LessonView chunk 和上次学习的课程，实现点进课程 0 延迟
+  const warmUp = () => {
+    loadLessonViewChunk();
+    try {
+      const raw = localStorage.getItem('vnce_last_lesson');
+      if (raw) {
+        const saved = JSON.parse(raw);
+        if (saved?.id) prefetchLesson(saved.id, true);
+      } else {
+        prefetchLesson('nce1-l1', false);
+      }
+    } catch {
+      // ignore
+    }
+  };
+  if ('requestIdleCallback' in window) {
+    (window as any).requestIdleCallback(warmUp, { timeout: 2000 });
+  } else {
+    setTimeout(warmUp, 800);
+  }
 });
 
 onUnmounted(() => {
@@ -103,34 +117,25 @@ onUnmounted(() => {
 
 <template>
   <main class="app-container">
-    <div
-      v-if="showMobileNotice"
-      class="sticky top-0 z-50 flex items-center justify-center gap-3 px-4 py-2.5 bg-stone-800 text-amber-50 text-xs"
-    >
-      <span>本站是桌面端学习工具，建议用电脑访问以获得完整体验</span>
-      <button @click="dismissMobileNotice" class="font-bold underline underline-offset-2">知道了</button>
-    </div>
-    <Transition name="page" mode="out-in">
-      <HomeView
-        v-if="currentView === 'home'"
-        :active-book-id="activeBookId"
-        @update:active-book-id="handleBookChange"
-        @select-course="handleSelectCourse"
-      />
-      <LessonView 
-        v-else 
-        :lesson="selectedCourse"
-        @back="handleBackToHome"
-        @select-course="handleSelectCourse"
-      />
-    </Transition>
+    <HomeView
+      v-if="currentView === 'home'"
+      :active-book-id="activeBookId"
+      @update:active-book-id="handleBookChange"
+      @select-course="handleSelectCourse"
+    />
+    <LessonView
+      v-else
+      :lesson="selectedCourse"
+      @back="handleBackToHome"
+      @select-course="handleSelectCourse"
+    />
   </main>
 </template>
 
 <style>
 /* 底色、文字色、body 最小宽度统一由 style.css 管理，这里不再重复声明 */
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", Helvetica, Arial, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 }
@@ -141,22 +146,8 @@ onUnmounted(() => {
 
 .app-container {
   min-height: 100vh;
+  min-height: 100dvh;
   width: 100%;
-  overflow-x: hidden;
-}
-
-.page-enter-active,
-.page-leave-active {
-  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.page-enter-from {
-  opacity: 0;
-  transform: translateX(20px);
-}
-
-.page-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
+  overflow-x: clip;
 }
 </style>

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
+import { syncThemeColorMeta } from '../utils/pwa';
 
 /**
  * 主题切换：浅色 / 深色 / 跟随系统
@@ -17,6 +18,7 @@ const apply = (t: Theme) => {
   } else {
     root.setAttribute('data-theme', t);
   }
+  syncThemeColorMeta();
   try {
     localStorage.setItem(STORAGE_KEY, t);
   } catch { /* 隐私模式写不进去，忽略 */ }

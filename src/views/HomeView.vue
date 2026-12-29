@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue';
+import { ref, computed, watch, defineAsyncComponent } from 'vue';
 import curriculum from '../data/curriculum.json';
-import AboutModal from '../components/AboutModal.vue';
-import DonationModal from '../components/DonationModal.vue';
-import FeedbackModal from '../components/FeedbackModal.vue';
 import SiteMark from '../components/SiteMark.vue';
 import ThemeToggle from '../components/ThemeToggle.vue';
+import { prefetchLesson } from '../utils/lessonCache';
+
+const AboutModal = defineAsyncComponent(() => import('../components/AboutModal.vue'));
+const DonationModal = defineAsyncComponent(() => import('../components/DonationModal.vue'));
+const FeedbackModal = defineAsyncComponent(() => import('../components/FeedbackModal.vue'));
 
 const props = withDefaults(defineProps<{
   activeBookId?: string;
@@ -125,69 +127,73 @@ const features = [
 
 
 <template>
-  <div class="home-container min-h-screen">
+  <div class="home-container min-h-screen flex flex-col">
     <!-- Feedback Floating Button -->
-    <div class="fixed bottom-6 right-6 z-40 animate-fade-in-up">
+    <div class="fixed bottom-4 right-4 lg:bottom-6 lg:right-6 z-40 pb-safe animate-fade-in-up">
       <button
         @click="feedbackModalRef?.openFeedback()"
-        class="flex items-center gap-2 px-5 py-3 rounded-full btn-primary font-bold shadow-lg transition-colors duration-300 group"
+        class="flex items-center gap-2 px-4 py-2.5 lg:px-5 lg:py-3 rounded-full btn-primary font-bold shadow-lg transition-colors duration-300 group text-xs lg:text-sm cursor-pointer"
       >
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-4 h-4 lg:w-5 lg:h-5">
           <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 0 1 .865-.501 48.172 48.172 0 0 0 3.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0 0 12 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018Z" />
         </svg>
-        <span>建议 / 反馈</span>
+        <span class="hidden sm:inline">建议 / 反馈</span>
+        <span class="sm:hidden">反馈</span>
       </button>
     </div>
 
-    <!-- 顶栏：与 xiao27-hub / tube-shadowing 同一套壳 -->
-    <header class="sticky top-0 z-40 w-full border-b border-line bg-base/85 backdrop-blur-md">
-      <div class="max-w-7xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+    <!-- 顶栏：与 xiao27-hub / tube-shadowing 同一套壳，移动端适配 Safe Area -->
+    <header class="sticky top-0 z-40 w-full border-b border-line bg-base/85 backdrop-blur-md pt-safe">
+      <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 lg:h-16 flex items-center justify-between gap-2">
         <SiteMark name="Visual NCE" />
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 lg:gap-3 shrink-0">
           <ThemeToggle />
           <button
             @click="donationModalRef?.openDonation()"
-            class="flex items-center gap-2 px-3.5 py-1.5 rounded-md bg-raised border border-line hover:border-line-strong transition-colors duration-300 group cursor-pointer"
+            class="flex items-center gap-2 px-2.5 lg:px-3.5 py-1.5 rounded-md bg-raised border border-line hover:border-line-strong transition-colors duration-300 group cursor-pointer"
+            aria-label="Support"
           >
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-4 h-4 text-ink-mute group-hover:text-ink transition-colors">
               <path d="m11.645 20.91-.007-.003-.022-.012a15.247 15.247 0 0 1-.383-.218 25.18 25.18 0 0 1-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0 1 12 5.052 5.5 5.5 0 0 1 16.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 0 1-4.244 3.17 15.247 15.247 0 0 1-.383.219l-.022.012-.007.004-.003.001a.752.752 0 0 1-.704 0l-.003-.001Z" />
             </svg>
-            <span class="text-xs font-semibold text-ink-soft group-hover:text-ink">Support</span>
+            <span class="hidden sm:inline text-xs font-semibold text-ink-soft group-hover:text-ink">Support</span>
           </button>
         </div>
       </div>
     </header>
 
+    <!-- 主内容区：桌面端保持原顺序（特性在上、课程在下）；移动端课程直出首屏（order-1） -->
+    <div class="flex flex-col flex-1">
     <!-- 首屏：直接讲清这个站是什么、有什么，不用装饰性大图占掉第一屏 -->
-    <section class="pt-24 pb-6 px-6 sm:px-8">
+    <section class="order-2 lg:order-1 pt-12 lg:pt-24 pb-12 lg:pb-6 px-4 sm:px-8 border-t border-line lg:border-t-0">
       <div class="max-w-7xl mx-auto">
         <!-- Section Title with Apple scale contrast -->
-        <div class="text-center max-w-3xl mx-auto mb-20">
+        <div class="text-center max-w-3xl mx-auto mb-10 lg:mb-20">
           <span class="text-xs font-mono font-bold tracking-widest text-ink-mute uppercase mb-3 block">
             Core Highlights · 核心特性
           </span>
-          <h1 class="font-display text-4xl sm:text-5xl font-bold text-ink tracking-tight mb-4">
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-ink tracking-tight mb-3 lg:mb-4">
             为什么选择 Visual NCE？
           </h1>
-          <p class="text-base sm:text-lg text-ink-soft leading-relaxed">
+          <p class="text-sm sm:text-base lg:text-lg text-ink-soft leading-relaxed">
             告别枯燥的黑白排版。结合前沿生成式 AI 与经典教材，打造沉浸式英语精听体验。
           </p>
         </div>
 
         <!-- Features Grid：无边框无背景，靠间距与排版建立秩序 -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-8 lg:gap-y-16">
           <div
             v-for="f in features"
             :key="f.title"
             class="flex flex-col text-left group"
           >
             <!-- 图标直接浮在页面上，去掉厚重底座 -->
-            <div class="w-8 h-8 text-ink mb-4 flex items-center justify-center">
-              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-7 h-7">
+            <div class="w-8 h-8 text-ink mb-3 lg:mb-4 flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.75" stroke="currentColor" class="w-6 h-6 lg:w-7 lg:h-7">
                 <path stroke-linecap="round" stroke-linejoin="round" :d="f.icon" />
               </svg>
             </div>
-            <h3 class="text-xl font-bold text-ink mb-2 tracking-tight">
+            <h3 class="text-lg lg:text-xl font-bold text-ink mb-1.5 lg:mb-2 tracking-tight">
               {{ f.title }}
             </h3>
             <p class="text-sm text-ink-soft leading-relaxed">
@@ -200,21 +206,23 @@ const features = [
 
 
     <!-- Course Selection Section -->
-    <section class="max-w-7xl mx-auto px-6 sm:px-8 py-20">
+    <section class="order-1 lg:order-2 w-full max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-14 lg:py-20">
       <!-- Continue Learning -->
-      <div v-if="lastStudy" class="flex justify-center mb-12 animate-fade-in">
+      <div v-if="lastStudy" class="flex justify-center mb-6 lg:mb-12 animate-fade-in">
         <button
           @click="continueStudy"
-          class="group flex items-center gap-3.5 pl-4 pr-6 py-2.5 rounded-full bg-raised border border-line shadow-xs hover:shadow-md hover:border-line-strong transition-all duration-300 cursor-pointer"
+          @pointerenter="prefetchLesson(lastStudy.lesson.id, true)"
+          @touchstart.passive="prefetchLesson(lastStudy.lesson.id, true)"
+          class="group w-full sm:w-auto flex items-center gap-3.5 pl-4 pr-5 lg:pr-6 py-2.5 rounded-full bg-raised border border-line shadow-xs hover:shadow-md hover:border-line-strong transition-all duration-300 cursor-pointer"
         >
-          <span class="w-8 h-8 rounded-full bg-btn flex items-center justify-center text-btn-fg shadow-xs">
+          <span class="w-8 h-8 rounded-full bg-btn flex items-center justify-center text-btn-fg shadow-xs shrink-0">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 translate-x-0.5">
               <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
             </svg>
           </span>
-          <span class="text-left">
+          <span class="text-left min-w-0 flex-1">
             <span class="block text-[11px] font-mono font-medium text-ink-mute">继续学习 · 上次进度 {{ formatTime(lastStudy.time) }}</span>
-            <span class="block text-sm font-bold text-ink group-hover:text-ink transition-colors truncate max-w-xs sm:max-w-md">
+            <span class="block text-sm font-bold text-ink group-hover:text-ink transition-colors truncate max-w-full sm:max-w-md">
               {{ lastStudy.lesson.title }} · {{ lastStudy.lesson.subtitle }}
             </span>
           </span>
@@ -222,13 +230,13 @@ const features = [
       </div>
 
       <!-- Book Switcher Tabs -->
-      <div class="flex justify-center mb-14">
-        <div class="inline-flex p-1.5 rounded-full bg-raised border border-line shadow-xs gap-1.5">
+      <div class="flex justify-center mb-6 lg:mb-14">
+        <div class="inline-flex max-w-full overflow-x-auto no-scrollbar p-1 lg:p-1.5 rounded-full bg-raised border border-line shadow-xs gap-1 lg:gap-1.5">
           <button
             v-for="book in curriculum.books"
             :key="book.id"
             @click="activeBookId = book.id"
-            class="px-6 py-2 rounded-full text-sm font-bold transition-all duration-200 cursor-pointer"
+            class="px-4 lg:px-6 py-2 rounded-full text-xs lg:text-sm font-bold transition-all duration-200 cursor-pointer whitespace-nowrap shrink-0"
             :class="activeBookId === book.id
               ? 'bg-btn text-btn-fg shadow-xs'
               : 'text-ink-soft hover:text-ink hover:bg-hovered'"
@@ -239,34 +247,36 @@ const features = [
       </div>
 
       <!-- Active Book Headline & Info -->
-      <div class="text-center mb-14 animate-fade-in" :key="activeBookId">
-        <span class="inline-block text-xs font-mono font-bold tracking-widest text-ink-mute uppercase mb-2">
+      <div class="text-center mb-6 lg:mb-14 animate-fade-in" :key="activeBookId">
+        <span class="inline-block text-[11px] lg:text-xs font-mono font-bold tracking-widest text-ink-mute uppercase mb-1.5 lg:mb-2">
           {{ activeBook.subtitle }} · {{ activeBook.level || 'Course Syllabus' }}
         </span>
-        <h2 class="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-ink tracking-tight mb-3">
+        <h2 class="font-display text-2xl sm:text-4xl lg:text-6xl font-bold text-ink tracking-tight mb-2 lg:mb-3">
           {{ activeBook.title }}
         </h2>
-        <p class="text-base sm:text-lg text-ink-soft max-w-xl mx-auto leading-relaxed">
+        <p class="text-xs sm:text-base lg:text-lg text-ink-soft max-w-xl mx-auto leading-relaxed">
           {{ activeBook.description }}
         </p>
 
         <!-- 学习进度 -->
-        <div v-if="bookProgress.done > 0" class="mt-6 flex flex-col items-center gap-2">
-          <div class="w-56 h-1.5 rounded-full bg-hovered border border-line overflow-hidden">
+        <div v-if="bookProgress.done > 0" class="mt-4 lg:mt-6 flex flex-col items-center gap-1.5 lg:gap-2">
+          <div class="w-48 lg:w-56 h-1.5 rounded-full bg-hovered border border-line overflow-hidden">
             <div class="h-full rounded-full bg-btn transition-all duration-500" :style="{ width: bookProgress.pct + '%' }"></div>
           </div>
           <span class="text-xs font-mono text-ink-mute">已完成 {{ bookProgress.done }} / {{ bookProgress.total }} 课 ({{ bookProgress.pct }}%)</span>
         </div>
       </div>
 
-      <!-- Lessons Grid：缩略图网格卡片（懒加载 + 异步解码 + 避免布局抖动） -->
+      <!-- Lessons Grid：缩略图网格卡片（懒加载 + 异步解码 + content-visibility 性能隔离） -->
       <div class="animate-slide-up" :key="activeBookId + 'list'">
-        <div v-if="activeBook.lessons.length" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+        <div v-if="activeBook.lessons.length" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5 sm:gap-6 lg:gap-7">
           <button
             v-for="lesson in activeBook.lessons"
             :key="lesson.id"
             @click="handleLessonClick(lesson)"
-            class="group flex flex-col text-left cursor-pointer transition-all duration-300"
+            @pointerenter="prefetchLesson(lesson.id, true)"
+            @touchstart.passive="prefetchLesson(lesson.id, true)"
+            class="cv-card group flex flex-col text-left cursor-pointer transition-all duration-300"
           >
             <!-- 缩略图容器（固定 480x262 比例，防 CLS） -->
             <div class="relative w-full aspect-[480/262] rounded-xl overflow-hidden bg-hovered border border-line shadow-xs group-hover:border-line-strong group-hover:shadow-xl transition-all duration-300">
@@ -281,23 +291,23 @@ const features = [
               />
 
               <!-- 课程编号标签 -->
-              <div class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-mono font-bold bg-black/65 text-white/95 backdrop-blur-md border border-white/10 shadow-xs">
+              <div class="absolute top-2 left-2 lg:top-2.5 lg:left-2.5 px-2 lg:px-2.5 py-0.5 lg:py-1 rounded-full text-[10px] lg:text-[11px] font-mono font-bold bg-black/65 text-white/95 backdrop-blur-md border border-white/10 shadow-xs">
                 {{ lesson.title.replace('Lesson ', 'L') }}
               </div>
 
               <!-- 已完成勾选徽章 -->
               <div
                 v-if="isCompleted(lesson.id)"
-                class="absolute top-2.5 right-2.5 w-6 h-6 rounded-full bg-[var(--color-success)] text-white flex items-center justify-center shadow-md"
+                class="absolute top-2 right-2 lg:top-2.5 lg:right-2.5 w-5 h-5 lg:w-6 lg:h-6 rounded-full bg-[var(--color-success)] text-white flex items-center justify-center shadow-md"
                 title="已完成"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3.5 h-3.5">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3 h-3 lg:w-3.5 lg:h-3.5">
                   <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
                 </svg>
               </div>
 
               <!-- Hover 播放微动效指示器 -->
-              <div class="absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white/90 backdrop-blur-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10 shadow-sm">
+              <div class="hidden lg:flex absolute bottom-2.5 right-2.5 w-7 h-7 rounded-full bg-black/60 text-white/90 backdrop-blur-md items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-white/10 shadow-sm">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5 translate-x-0.5">
                   <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
                 </svg>
@@ -305,11 +315,11 @@ const features = [
             </div>
 
             <!-- 课程文本 -->
-            <div class="pt-3 px-1">
-              <h3 class="text-base font-bold text-ink group-hover:text-ink transition-colors truncate">
+            <div class="pt-2 lg:pt-3 px-0.5 lg:px-1">
+              <h3 class="text-sm lg:text-base font-bold text-ink group-hover:text-ink transition-colors truncate">
                 {{ lesson.subtitle }}
               </h3>
-              <p class="text-xs font-mono text-ink-mute mt-0.5">
+              <p class="text-[11px] lg:text-xs font-mono text-ink-mute mt-0.5">
                 {{ lesson.title }}
               </p>
             </div>
@@ -340,14 +350,15 @@ const features = [
         </div>
       </Transition>
     </section>
+    </div>
 
 
     <!-- Footer / Project Info Section -->
-    <footer class="border-t border-line bg-raised py-12 px-6 sm:px-8">
+    <footer class="border-t border-line bg-raised py-10 lg:py-12 px-4 sm:px-8 pb-safe">
       <div class="max-w-7xl mx-auto">
-        <div class="flex flex-col sm:flex-row justify-between items-center gap-6 text-ink-mute">
+        <div class="flex flex-col sm:flex-row justify-between items-center gap-5 lg:gap-6 text-ink-mute">
           <p class="text-xs font-mono font-medium tracking-tight">© 2025–2026 Visual NCE Project</p>
-          <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
+          <div class="flex flex-wrap items-center justify-center gap-4 lg:gap-6 text-xs font-medium">
             <button class="hover:text-ink cursor-pointer transition-colors" @click="aboutModalRef?.openAbout()">About & Disclaimer</button>
             <button class="hover:text-ink cursor-pointer transition-colors" @click="aboutModalRef?.openAbout()">作者微信</button>
             <a href="https://xiao27.com" class="hover:text-ink cursor-pointer transition-colors">← xiao27 hub</a>

@@ -6,8 +6,52 @@
 body {
   margin: 0;
   min-height: 100vh;
-  /* 桌面站：窗口再窄也保持桌面布局，出横向滚动条而不重排 */
-  min-width: 1200px;
+  min-height: 100dvh;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+/* 桌面端保持原有 1200px 布局不动；移动端 (<1024px) 完全自适应零溢出 */
+@media (min-width: 1024px) {
+  body {
+    min-width: 1200px;
+  }
+}
+
+/* iOS 触屏体验与 Safe Area 适配工具类 */
+button,
+a,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 长列表渲染性能隔离：跳过屏幕外卡片布局与绘制 */
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 210px;
+}
+
+.cv-segment {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 74px;
+}
+
+/* 隐藏移动端横向滚动条 */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 /* 衬线展示字体：英文标题用，呼应绘本感 */

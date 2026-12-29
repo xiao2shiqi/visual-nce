@@ -1,15 +1,42 @@
 <script setup lang="ts">
-import { ref, computed, watch, nextTick, onMounted, onUnmounted, shallowRef } from 'vue';
+import { ref, computed, watch, nextTick, onMounted, onUnmounted, shallowRef, defineAsyncComponent } from 'vue';
 import LessonHeader from '../components/LessonHeader.vue';
 import SceneViewer from '../components/SceneViewer.vue';
 import DialogueScript from '../components/DialogueScript.vue';
-import DonationModal from '../components/DonationModal.vue';
-import GrammarMap from '../components/GrammarMap.vue';
 import VocabList from '../components/VocabList.vue';
 import LearningPath from '../components/LearningPath.vue';
-import ShortcutHelp from '../components/ShortcutHelp.vue';
+import MobilePlayerDock from '../components/MobilePlayerDock.vue';
+import WordLookupSheet from '../components/WordLookupSheet.vue';
 import curriculum from '../data/curriculum.json';
 import { resolvePath } from '../utils/resolvePath';
+import {
+  findActiveSegmentId,
+  findCurrentImage,
+  findCurrentClip,
+  lookupWordInLesson,
+  type LessonIndex,
+  type WordEntry,
+} from '../utils/segmentIndex';
+import {
+  loadLessonCached,
+  getCachedLessonSync,
+  prefetchLesson,
+  decodeImageUrl,
+} from '../utils/lessonCache';
+import {
+  unlockIOSAudio,
+  startSilenceKeepAlive,
+  stopSilenceKeepAlive,
+  updateMediaSessionMetadata,
+  bindMediaSessionHandlers,
+  clearMediaSessionHandlers,
+  updateMediaSessionPlaybackState,
+} from '../utils/iosAudio';
+import { isLessonCachedOffline, cacheLessonMediaOffline } from '../utils/pwa';
+
+const DonationModal = defineAsyncComponent(() => import('../components/DonationModal.vue'));
+const GrammarMap = defineAsyncComponent(() => import('../components/GrammarMap.vue'));
+const ShortcutHelp = defineAsyncComponent(() => import('../components/ShortcutHelp.vue'));
 
 /**
  * @author xiaobin
@@ -45,9 +72,20 @@ const LEGACY_DIGESTED_KEY = 'nce-digested-lessons';
 type StudyTab = 'vocab' | 'grammar' | 'script';
 const activeTab = ref<StudyTab>('vocab');
 const vocabCount = ref(0);
+const vocabWords = shallowRef<WordEntry[]>([]);
 
-const onVocabLoaded = (count: number) => {
+// 移动端内嵌查词抽屉状态
+const lookupSheetVisible = ref(false);
+const lookupWord = ref('');
+const lookupEntry = shallowRef<WordEntry | null>(null);
+
+// 本课离线缓存状态
+const offlineCached = ref(false);
+const cachingOffline = ref(false);
+
+const onVocabLoaded = (count: number, words?: WordEntry[]) => {
   vocabCount.value = count;
+  vocabWords.value = words || [];
   if (count > 0) {
     activeTab.value = 'vocab';
   } else if (activeTab.value === 'vocab') {
@@ -120,7 +158,7 @@ const toggleCompleted = () => {
   } catch { /* 存储异常时静默跳过 */ }
 };
 
-// ---- 跟读模式：每句播完自动停顿一个句长，再续播 ----
+// ---- 跟读模式：每句播完自动停顿一个句长，再续播（含 iOS Web Audio 保活） ----
 let shadowTimer: number | null = null;
 let shadowLastSegId: string | null = null;
 
@@ -129,32 +167,41 @@ const clearShadowTimer = () => {
     clearTimeout(shadowTimer);
     shadowTimer = null;
   }
+  stopSilenceKeepAlive();
 };
 
 const handleShadowing = (time: number) => {
-  const segs = lessonData.value?.segments || [];
-  const cur = segs.find((s: any) => s.startTime !== undefined && time >= s.startTime && time <= s.endTime);
+  const index = lessonIndex.value;
+  if (!index) return;
+  const curId = findActiveSegmentId(index, time, 'continuous', null);
   const audioPlayer = sceneViewerRef.value?.audioPlayerRef;
   const audioEl = audioPlayer?.innerAudio;
 
   // 刚离开上一句（播完或跨句）且没有等待中的停顿 → 暂停，留出跟读时间
-  if (shadowLastSegId && cur?.id !== shadowLastSegId && shadowTimer === null && audioEl && !audioEl.paused) {
-    const prev = segs.find((s: any) => s.id === shadowLastSegId);
+  if (shadowLastSegId && curId !== shadowLastSegId && shadowTimer === null && audioEl && !audioEl.paused) {
+    const prevIdx = index.byId.get(shadowLastSegId);
+    const prev = prevIdx !== undefined ? index.timed[prevIdx] : undefined;
     if (prev) {
+      startSilenceKeepAlive();
       audioPlayer.pause();
       // 停顿时长 = 原句时长（随倍速换算），最少 1.5 秒
       const gapMs = Math.max(1.5, (prev.endTime - prev.startTime) / playbackRate.value) * 1000;
       shadowTimer = window.setTimeout(() => {
         shadowTimer = null;
-        if (playMode.value === 'shadowing') audioEl.play();
+        stopSilenceKeepAlive();
+        if (playMode.value === 'shadowing') {
+          audioEl.play().catch(() => {});
+        }
       }, gapMs);
     }
   }
-  shadowLastSegId = cur?.id ?? shadowLastSegId;
+  shadowLastSegId = curId ?? shadowLastSegId;
 };
 
-// 响应式加载课程数据
-const lessonData = shallowRef<any>(null);
+// 响应式加载课程数据（支持内存同步命中，切课 0ms 零等待）
+const initialCached = props.lesson?.id ? getCachedLessonSync(props.lesson.id) : null;
+const lessonData = shallowRef<any>(initialCached?.data ?? null);
+const lessonIndex = shallowRef<LessonIndex | null>(initialCached?.index ?? null);
 
 // ==========================================
 // 性能优化：按需滑动窗口预加载 + 网络感知 + 空闲调度 + 中止控制
@@ -216,15 +263,12 @@ const prefetchImage = async (url: string, signal: AbortSignal): Promise<void> =>
   try {
     const response = await fetch(url, { signal, priority: 'low' as any });
     if (response.ok && !signal.aborted) {
-      // 触发底层解码缓存，保证视口切图时 0 延迟渲染
-      const img = new Image();
-      img.src = url;
+      await decodeImageUrl(url);
     } else {
       prefetchedUrls.delete(url);
     }
   } catch (err: any) {
     if (err?.name !== 'AbortError') {
-      // 非主动中止的偶发网络错误允许后续重试
       prefetchedUrls.delete(url);
     }
   }
@@ -243,7 +287,6 @@ const preloadUpcomingImages = async () => {
   if (!signal || signal.aborted) return;
 
   const segments = lessonData.value.segments;
-  // 查找当前句所在的序号；若未播放则从首句开始
   const curId = activeSegmentId.value;
   let curIdx = segments.findIndex((s: any) => s.id === curId);
   if (curIdx === -1) {
@@ -296,6 +339,39 @@ const scheduleIdlePreload = (delay = 1500) => {
   }, delay);
 };
 
+// 收集当前课程的全部媒体 URL，用于离线一键缓存
+const collectLessonMediaUrls = (data: any): string[] => {
+  if (!data) return [];
+  const urls: string[] = [];
+  if (data.audio) urls.push(resolvePath(data.audio));
+  if (data.image) urls.push(resolvePath(data.image));
+  for (const s of data.segments || []) {
+    if (s.image) urls.push(resolvePath(s.image));
+    if (Array.isArray(s.keyframes)) {
+      for (const k of s.keyframes) {
+        if (k.image) urls.push(resolvePath(k.image));
+      }
+    }
+  }
+  return Array.from(new Set(urls.filter(Boolean)));
+};
+
+const handleCacheOffline = async () => {
+  if (!lessonData.value || cachingOffline.value) return;
+  cachingOffline.value = true;
+  try {
+    const ok = await cacheLessonMediaOffline(collectLessonMediaUrls(lessonData.value));
+    if (ok) {
+      offlineCached.value = true;
+      showToast('已离线缓存本课（无网也可秒开）');
+    } else {
+      showToast('缓存未完成，请检查网络');
+    }
+  } finally {
+    cachingOffline.value = false;
+  }
+};
+
 const loadLessonData = async (id: string) => {
   // 切课时立即中止上一课正在进行的预加载网络请求和定时器
   cancelCurrentPreload();
@@ -303,19 +379,20 @@ const loadLessonData = async (id: string) => {
   const currentGen = preloadGeneration;
 
   try {
-    // 映射 ID 到文件名，例如 l1 -> l1.json, l127 -> l127.json
-    const data = await import(`../data/lessons/${id}.json`);
-    // 如果异步加载期间用户已切到其他课，丢弃已过期的旧课数据
-    if (currentGen !== preloadGeneration) return;
+    // 优先同步命中内存 LRU 缓存，实现切课 <1ms 零闪烁
+    const cached = getCachedLessonSync(id) ?? (await loadLessonCached(id));
+    if (!cached || currentGen !== preloadGeneration) return;
 
-    lessonData.value = data.default;
-    loadCompleted(data.default.id);
+    lessonData.value = cached.data;
+    lessonIndex.value = cached.index;
+    loadCompleted(cached.data.id);
 
     // 重置状态
     currentTime.value = 0;
     isPlaying.value = false;
     singlePlayStartTime.value = null;
     singlePlayEndTime.value = null;
+    lookupSheetVisible.value = false;
     stopMonitoring();
     clearShadowTimer();
     shadowLastSegId = null;
@@ -323,8 +400,30 @@ const loadLessonData = async (id: string) => {
     showCompletionCard.value = false;
     showWechatQr.value = false;
 
-    // 让路给关键路径：首屏只渲染当前主图/首句图。
-    // 后续图片的预取等待音频就绪（canplaythrough）或浏览器处于空闲时再启动
+    // 同步 iOS 锁屏 / 灵动岛 Media Session 信息
+    updateMediaSessionMetadata(
+      cached.data.title,
+      'New Concept English',
+      cached.index.defaultImage
+    );
+
+    // 检查是否已在本地 SW 离线缓存中
+    offlineCached.value = false;
+    if (cached.data.audio) {
+      isLessonCachedOffline(resolvePath(cached.data.audio)).then((hit) => {
+        if (currentGen === preloadGeneration) offlineCached.value = hit;
+      });
+    }
+
+    // 空闲时静默预热相邻课程（下一课 + 上一课），实现切课 0ms 瞬时响应
+    runWhenIdle(() => {
+      if (currentGen !== preloadGeneration) return;
+      const nav = navigation.value;
+      if (nav.next?.id) prefetchLesson(nav.next.id, true);
+      if (nav.prev?.id) prefetchLesson(nav.prev.id, false);
+    }, 1200);
+
+    // 首屏只渲染当前主图/首句图，后续图片空闲预取
     nextTick(() => {
       const audioEl = sceneViewerRef.value?.audioPlayerRef?.innerAudio;
       if (audioEl && !isSaveDataOrSlowNetwork()) {
@@ -336,7 +435,6 @@ const loadLessonData = async (id: string) => {
               scheduleIdlePreload(600);
             }
           }, { once: true });
-          // 兜底超时：避免音频因外部网络挂起导致永远不触发预加载
           scheduleIdlePreload(2500);
         }
       } else {
@@ -367,12 +465,6 @@ const loadLessonData = async (id: string) => {
   }
 };
 
-onMounted(() => {
-  if (props.lesson?.id) {
-    loadLessonData(props.lesson.id);
-  }
-});
-
 watch(() => props.lesson?.id, (newId) => {
   if (newId) loadLessonData(newId);
 });
@@ -380,85 +472,41 @@ watch(() => props.lesson?.id, (newId) => {
 // Track the last clicked segment for single/repeat mode highlight persistence
 const lastClickedSegmentId = ref<string | null>(null);
 
-// 计算当前活跃的片段 ID
-const activeSegmentId = computed(() => {
-  if (!lessonData.value || !lessonData.value.segments || lessonData.value.segments.length === 0) return null;
-  const segments = lessonData.value.segments;
-  const segment = segments.find(
-    (s: any) => s.startTime !== undefined && currentTime.value >= s.startTime && currentTime.value <= s.endTime
-  );
-  if (segment) return segment.id;
+// O(log N) 零分配计算当前活跃片段 ID
+const activeSegmentId = computed(() =>
+  findActiveSegmentId(lessonIndex.value, currentTime.value, playMode.value, lastClickedSegmentId.value)
+);
 
-  // 如果当前时间超过了最后一个片段的结束时间，依然保持最后一个片段的高亮（为了体验连贯性）
-  const lastSegment = segments[segments.length - 1];
-  if (lastSegment && lastSegment.endTime !== undefined && currentTime.value > lastSegment.endTime) {
-    return lastSegment.id;
-  }
+// O(log N) 零分配计算当前场景图片（含逐帧 keyframe）
+const currentImage = computed(() =>
+  findCurrentImage(lessonIndex.value, currentTime.value)
+);
 
-  // In single/repeat mode, keep the last clicked segment highlighted even after playback stops
-  if ((playMode.value === 'single' || playMode.value === 'repeat') && lastClickedSegmentId.value) {
-    return lastClickedSegmentId.value;
-  }
+// O(log N) 零分配计算当前动画视频片段
+const currentClip = computed(() =>
+  findCurrentClip(lessonIndex.value, currentTime.value)
+);
 
-  return null;
+// 稳定的进度百分比与 SceneViewer 片段数组（消除模板内联 .map() 分配）
+const segmentProgressPercent = computed(() => {
+  const index = lessonIndex.value;
+  if (!index || !index.timed.length) return 0;
+  const activeId = activeSegmentId.value;
+  if (!activeId) return 0;
+  const pos = index.byId.get(activeId);
+  return pos !== undefined ? ((pos + 1) / index.timed.length) * 100 : 0;
 });
 
-// 计算当前应显示的图片
-const currentImage = computed(() => {
-  if (!lessonData.value) return '';
+const viewerSegments = computed(() => lessonIndex.value?.viewerSegments ?? []);
 
-  const segment = lessonData.value.segments.find(
-    (s: any) => s.startTime !== undefined && currentTime.value >= s.startTime && currentTime.value <= s.endTime
-  );
+const audioProgressPercent = computed(() => sceneViewerRef.value?.progressPercent ?? 0);
 
-  // 优先使用当前句子的图片，实现按台词切图
-  if (segment?.image) {
-    return resolvePath(pickKeyframe(segment.image));
-  }
-
-  let rawImg = '';
-  if (segment) {
-    // 句子存在但没配置句子图时，回溯最近一个有图的句子；再回退课程主图
-    const pastSegments = lessonData.value.segments.filter((s: any) => s.startTime !== undefined && s.startTime <= currentTime.value);
-    const latestWithImage = [...pastSegments].reverse().find((s: any) => !!s.image);
-    rawImg = latestWithImage?.image || lessonData.value.image || '';
-  } else {
-    // 不在任何句子时间段时，回溯最近一个有图的句子；再回退课程主图
-    const pastSegments = lessonData.value.segments.filter((s: any) => s.startTime !== undefined && s.startTime <= currentTime.value);
-    const latestWithImage = [...pastSegments].reverse().find((s: any) => !!s.image);
-    if (latestWithImage?.image) {
-      rawImg = latestWithImage.image;
-    } else if (lessonData.value.segments[0]?.image) {
-      rawImg = lessonData.value.segments[0].image;
-    } else {
-      rawImg = lessonData.value.image || '';
-    }
-  }
-
-  return resolvePath(pickKeyframe(rawImg));
-});
-
-// 逐帧动画：segment.keyframes = [{ at: 句内秒数, image }]，图片与该句 image 相同时才按时间换帧
-const pickKeyframe = (rawImg: string) => {
-  const source = [...(lessonData.value?.segments ?? [])]
-    .reverse()
-    .find((s: any) => s.image && s.startTime !== undefined && s.startTime <= currentTime.value);
-  if (!source?.keyframes?.length || source.image !== rawImg) return rawImg;
-  const t = currentTime.value - source.startTime;
-  const frame = [...source.keyframes].reverse().find((k: any) => k.at <= t);
-  return frame?.image ?? rawImg;
+// 移动端内嵌极速查词（<1ms）
+const handleMobileWordLookup = (token: string) => {
+  lookupWord.value = token;
+  lookupEntry.value = lookupWordInLesson(lessonIndex.value, vocabWords.value, token);
+  lookupSheetVisible.value = true;
 };
-
-// 当前画面对应的动画片段：取最近一个已开始的有图句子，若它配了 video 就播放
-// 视频时间 = 音频时间 - 该句 startTime，播完停在最后一帧
-const currentClip = computed(() => {
-  if (!lessonData.value) return null;
-  const source = [...lessonData.value.segments]
-    .reverse()
-    .find((s: any) => s.image && s.startTime !== undefined && s.startTime <= currentTime.value);
-  if (!source?.video) return null;
-  return { src: resolvePath(source.video), start: source.startTime as number };
-});
 
 // 记录当前点击的句子起止时间
 const singlePlayStartTime = ref<number | null>(null);
@@ -793,16 +841,147 @@ const handleKeyDown = (e: KeyboardEvent) => {
   }
 };
 
+// ---- 移动端 / 锁屏控制统一入口 ----
+const togglePlayFromControl = () => {
+  unlockIOSAudio();
+  sceneViewerRef.value?.audioPlayerRef?.togglePlay();
+};
+
+const goPrevSegment = () => {
+  unlockIOSAudio();
+  const segments = lessonData.value?.segments || [];
+  if (!segments.length) return;
+  const currentIndex = segments.findIndex((s: any) => s.id === activeSegmentId.value);
+  if (currentIndex > 0) {
+    handleSegmentClick(segments[currentIndex - 1]);
+  } else if (currentIndex === 0) {
+    sceneViewerRef.value?.audioPlayerRef?.playAt(0);
+  } else {
+    const prevIdx = segments.reduce((acc: number, s: any, idx: number) =>
+      s.startTime < currentTime.value ? idx : acc, -1);
+    if (prevIdx !== -1) handleSegmentClick(segments[prevIdx]);
+  }
+};
+
+const goNextSegment = () => {
+  unlockIOSAudio();
+  const segments = lessonData.value?.segments || [];
+  if (!segments.length) return;
+  const currentIndex = segments.findIndex((s: any) => s.id === activeSegmentId.value);
+  if (currentIndex !== -1 && currentIndex < segments.length - 1) {
+    handleSegmentClick(segments[currentIndex + 1]);
+  } else if (currentIndex === -1) {
+    const nextIdx = segments.findIndex((s: any) => s.startTime > currentTime.value);
+    if (nextIdx !== -1) handleSegmentClick(segments[nextIdx]);
+  }
+};
+
+const replayCurrentSegment = () => {
+  unlockIOSAudio();
+  const segments = lessonData.value?.segments || [];
+  const currentIndex = segments.findIndex((s: any) => s.id === activeSegmentId.value);
+  if (currentIndex !== -1) {
+    replaySegment(segments[currentIndex]);
+  } else if (segments.length > 0) {
+    replaySegment(segments[0]);
+  } else {
+    sceneViewerRef.value?.audioPlayerRef?.playAt(0);
+  }
+  showToast('重听当前句');
+};
+
+const cyclePlayMode = () => {
+  const modes: Array<'continuous' | 'single' | 'repeat' | 'shadowing'> = [
+    'continuous',
+    'single',
+    'repeat',
+    'shadowing',
+  ];
+  const modeLabels: Record<string, string> = {
+    continuous: '连读模式',
+    single: '点读模式',
+    repeat: '循环模式',
+    shadowing: '跟读模式',
+  };
+  const idx = modes.indexOf(playMode.value);
+  const nextMode = modes[(idx + 1) % modes.length]!;
+  playMode.value = nextMode;
+  showToast(`播放模式：${modeLabels[nextMode]}`);
+};
+
+const cyclePlaybackRate = () => {
+  const idx = playbackRates.indexOf(playbackRate.value);
+  const nextRate = playbackRates[(idx + 1) % playbackRates.length] ?? 1.0;
+  playbackRate.value = nextRate;
+  showToast(`播放速度：${nextRate === 1.0 ? '1.0x' : nextRate + 'x'}`);
+};
+
+// 同步播放状态到 iOS 锁屏 / 灵动岛 Media Session
+watch([isPlaying, playbackRate], () => {
+  const duration = sceneViewerRef.value?.localDuration ?? 0;
+  updateMediaSessionPlaybackState(isPlaying.value, currentTime.value, duration, playbackRate.value);
+});
+
+watch(currentImage, (img) => {
+  if (lessonData.value && img) {
+    updateMediaSessionMetadata(lessonData.value.title, 'New Concept English', img);
+  }
+});
+
+// iOS Standalone PWA 左边缘右滑返回目录手势
+let edgeSwipeStartX = -1;
+let edgeSwipeStartY = -1;
+const onTouchStartEdge = (e: TouchEvent) => {
+  if (window.innerWidth >= 1024 || e.touches.length !== 1) {
+    edgeSwipeStartX = -1;
+    return;
+  }
+  const t = e.touches[0]!;
+  if (t.clientX <= 24) {
+    edgeSwipeStartX = t.clientX;
+    edgeSwipeStartY = t.clientY;
+  } else {
+    edgeSwipeStartX = -1;
+  }
+};
+const onTouchEndEdge = (e: TouchEvent) => {
+  if (edgeSwipeStartX < 0 || !e.changedTouches.length) return;
+  const t = e.changedTouches[0]!;
+  const dx = t.clientX - edgeSwipeStartX;
+  const dy = Math.abs(t.clientY - edgeSwipeStartY);
+  edgeSwipeStartX = -1;
+  if (dx > 80 && dy < 60) {
+    emit('back');
+  }
+};
+
 onMounted(() => {
   if (props.lesson?.id) {
     loadLessonData(props.lesson.id);
   }
   window.addEventListener('keydown', handleKeyDown);
+  window.addEventListener('touchstart', onTouchStartEdge, { passive: true });
+  window.addEventListener('touchend', onTouchEndEdge, { passive: true });
+  bindMediaSessionHandlers({
+    onPlay: () => {
+      unlockIOSAudio();
+      sceneViewerRef.value?.audioPlayerRef?.innerAudio?.play().catch(() => {});
+    },
+    onPause: () => {
+      sceneViewerRef.value?.audioPlayerRef?.pause();
+    },
+    onPrevSegment: goPrevSegment,
+    onNextSegment: goNextSegment,
+    onSeekTo: (t) => sceneViewerRef.value?.seekTo?.(t),
+  });
 });
 
 onUnmounted(() => {
   cancelCurrentPreload();
   window.removeEventListener('keydown', handleKeyDown);
+  window.removeEventListener('touchstart', onTouchStartEdge);
+  window.removeEventListener('touchend', onTouchEndEdge);
+  clearMediaSessionHandlers();
   clearShadowTimer();
   if (toastTimer !== null) {
     clearTimeout(toastTimer);
@@ -814,85 +993,103 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="lesson-page min-h-screen pb-44">
-    <LessonHeader 
+  <div class="lesson-page min-h-screen pb-32 lg:pb-44">
+    <LessonHeader
       v-if="lessonData"
       :title="lessonData.title"
+      :offline-cached="offlineCached"
+      :caching-offline="cachingOffline"
       @back="emit('back')"
       @support-click="donationModalRef?.openDonation()"
+      @cache-offline="handleCacheOffline"
     />
 
-    <main v-if="lessonData" class="max-w-7xl mx-auto px-6 sm:px-8 py-8">
-      <!-- 学习动线：进入课程先看按什么顺序学（试点课程） -->
-      <LearningPath
-        v-if="hasFullLoop(lessonData.id)"
-        :completed="completed"
-        @open-vocab="activeTab = 'vocab'"
-        @open-grammar="activeTab = 'grammar'; grammarMapRef?.openStudy()"
-        @open-script="activeTab = 'script'"
-        @toggle-complete="toggleCompleted"
-      />
-
-      <div class="grid grid-cols-12 gap-8 lg:gap-10">
-        <!-- 左栏：播放器 + 快捷键，整体吸顶 -->
-        <div class="col-span-5 sticky top-20 self-start">
-        <SceneViewer
-          ref="sceneViewerRef"
-          :current-image="currentImage"
-          :current-clip="currentClip"
-          :active-segment-id="activeSegmentId"
-          :audio-src="resolvePath(lessonData.audio)"
-          :playback-rate="playbackRate"
-          :progress="(lessonData.segments.findIndex((s: any) => s.id === activeSegmentId) + 1) / lessonData.segments.length * 100"
-          :segments-count="lessonData.segments.length"
-          :lesson-title="lessonData.title"
-          :loop="playMode === 'continuous'"
-          :segments="lessonData.segments.map((s: any) => ({
-            id: s.id,
-            startTime: s.startTime,
-            endTime: s.endTime,
-            image: resolvePath(s.image || lessonData.image)
-          }))"
-          @timeupdate="handleTimeUpdate"
-          @play="isPlaying = true"
-          @pause="isPlaying = false"
+    <main v-if="lessonData" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 lg:py-8">
+      <!-- 学习动线：桌面端保留完整步骤条；移动端隐藏避免挤压首屏，完成标记融入标签栏右侧 -->
+      <div class="hidden lg:block">
+        <LearningPath
+          v-if="hasFullLoop(lessonData.id)"
+          :completed="completed"
+          @open-vocab="activeTab = 'vocab'"
+          @open-grammar="activeTab = 'grammar'; grammarMapRef?.openStudy()"
+          @open-script="activeTab = 'script'"
+          @toggle-complete="toggleCompleted"
         />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-10">
+        <!-- 桌面端左栏 / 移动端顶部紧凑吸顶画布 -->
+        <div class="lg:col-span-5 sticky top-14 lg:top-20 z-20 self-start bg-base/95 lg:bg-transparent backdrop-blur-md lg:backdrop-blur-none -mx-4 px-4 pt-2 pb-3 lg:mx-0 lg:px-0 lg:pt-0 lg:pb-0 border-b border-line lg:border-b-0">
+          <SceneViewer
+            ref="sceneViewerRef"
+            :current-image="currentImage"
+            :current-clip="currentClip"
+            :active-segment-id="activeSegmentId"
+            :audio-src="resolvePath(lessonData.audio)"
+            :playback-rate="playbackRate"
+            :progress="segmentProgressPercent"
+            :segments-count="lessonData.segments.length"
+            :lesson-title="lessonData.title"
+            :loop="playMode === 'continuous'"
+            :segments="viewerSegments"
+            @timeupdate="handleTimeUpdate"
+            @play="isPlaying = true"
+            @pause="isPlaying = false"
+          />
         </div>
 
         <!-- 右栏：学习 Tab（核心单词 → 核心语法 → 课文对话） -->
-        <div class="col-span-7">
-          <div class="inline-flex items-center gap-1 p-1 mb-5 rounded-xl bg-raised border border-line">
+        <div class="lg:col-span-7 min-w-0">
+          <div class="flex items-center justify-between gap-2 mb-4 lg:mb-5">
+            <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-raised border border-line overflow-x-auto no-scrollbar">
+              <button
+                v-if="vocabCount > 0"
+                type="button"
+                @click="activeTab = 'vocab'"
+                class="px-3 lg:px-3.5 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
+                :class="activeTab === 'vocab'
+                  ? 'bg-btn text-btn-fg shadow-xs'
+                  : 'text-ink-soft hover:text-ink'"
+              >
+                <span>核心单词</span>
+                <span class="font-mono text-[10px] opacity-75">{{ vocabCount }}</span>
+              </button>
+              <button
+                type="button"
+                @click="activeTab = 'grammar'"
+                class="px-3 lg:px-3.5 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
+                :class="activeTab === 'grammar'
+                  ? 'bg-btn text-btn-fg shadow-xs'
+                  : 'text-ink-soft hover:text-ink'"
+              >
+                核心语法
+              </button>
+              <button
+                type="button"
+                @click="activeTab = 'script'"
+                class="px-3 lg:px-3.5 py-1.5 rounded-md text-xs font-bold transition-all cursor-pointer whitespace-nowrap"
+                :class="activeTab === 'script'
+                  ? 'bg-btn text-btn-fg shadow-xs'
+                  : 'text-ink-soft hover:text-ink'"
+              >
+                课文对话
+              </button>
+            </div>
+
+            <!-- 移动端快捷“标记学完”按钮（桌面端在 LearningPath 里已有） -->
             <button
-              v-if="vocabCount > 0"
+              v-if="hasFullLoop(lessonData.id)"
               type="button"
-              @click="activeTab = 'vocab'"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5"
-              :class="activeTab === 'vocab'
-                ? 'bg-btn text-btn-fg shadow-xs'
-                : 'text-ink-soft hover:text-ink'"
+              @click="toggleCompleted"
+              class="lg:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-md border text-xs font-bold transition-colors cursor-pointer shrink-0"
+              :class="completed
+                ? 'is-done'
+                : 'border-dashed border-line-strong text-ink-soft'"
             >
-              <span>核心单词</span>
-              <span class="font-mono text-[10px] opacity-75">{{ vocabCount }}</span>
-            </button>
-            <button
-              type="button"
-              @click="activeTab = 'grammar'"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
-              :class="activeTab === 'grammar'
-                ? 'bg-btn text-btn-fg shadow-xs'
-                : 'text-ink-soft hover:text-ink'"
-            >
-              核心语法
-            </button>
-            <button
-              type="button"
-              @click="activeTab = 'script'"
-              class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer"
-              :class="activeTab === 'script'
-                ? 'bg-btn text-btn-fg shadow-xs'
-                : 'text-ink-soft hover:text-ink'"
-            >
-              课文对话
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor" class="w-3 h-3">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+              </svg>
+              <span>{{ completed ? '已学完' : '学完' }}</span>
             </button>
           </div>
 
@@ -916,45 +1113,54 @@ onUnmounted(() => {
               :playback-rates="playbackRates"
               :is-playing="isPlaying"
               @segment-click="handleSegmentClick"
+              @word-click="handleMobileWordLookup"
             />
           </div>
         </div>
       </div>
 
-      <!-- Quick Navigation -->
-      <div class="mt-14 pt-8 border-t border-line grid grid-cols-2 gap-6 animate-fade-in">
-        <button 
+      <!-- Quick Navigation：移动端紧凑单行双卡片，桌面端保持原样 -->
+      <div class="mt-10 lg:mt-14 pt-6 lg:pt-8 border-t border-line grid grid-cols-2 gap-3 lg:gap-6 animate-fade-in">
+        <button
           v-if="navigation.prev"
           @click="emit('select-course', navigation.prev)"
-          class="flex items-center gap-4 p-5 rounded-xl bg-raised border border-line hover:border-line-strong hover:bg-hovered/40 shadow-xs hover:shadow-md transition-all duration-300 group text-left cursor-pointer"
+          @pointerenter="prefetchLesson(navigation.prev.id, true)"
+          class="flex items-center gap-2.5 lg:gap-4 p-3.5 lg:p-5 rounded-xl bg-raised border border-line hover:border-line-strong hover:bg-hovered/40 shadow-xs hover:shadow-md transition-all duration-300 group text-left cursor-pointer min-w-0"
         >
-          <div class="w-11 h-11 rounded-xl bg-hovered border border-line flex items-center justify-center text-ink-mute group-hover:text-ink group-hover:border-line-strong transition-all duration-300 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 group-hover:-translate-x-0.5 transition-transform">
+          <div class="w-8 h-8 lg:w-11 lg:h-11 rounded-xl bg-hovered border border-line flex items-center justify-center text-ink-mute group-hover:text-ink group-hover:border-line-strong transition-all duration-300 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 lg:w-4 lg:h-4 group-hover:-translate-x-0.5 transition-transform">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
             </svg>
           </div>
           <div class="overflow-hidden min-w-0">
-            <div class="text-xs font-mono font-bold text-ink-mute uppercase tracking-wider mb-1">Previous Lesson</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-ink transition-colors truncate">
+            <div class="text-[10px] lg:text-xs font-mono font-bold text-ink-mute uppercase tracking-wider mb-0.5 lg:mb-1">
+              <span class="hidden lg:inline">Previous Lesson</span>
+              <span class="lg:hidden">Prev</span>
+            </div>
+            <div class="font-display text-sm lg:text-xl font-bold text-ink group-hover:text-ink transition-colors truncate">
               {{ navigation.prev.title }}: {{ navigation.prev.subtitle }}
             </div>
           </div>
         </button>
         <div v-else class="block"></div>
 
-        <button 
+        <button
           v-if="navigation.next"
           @click="emit('select-course', navigation.next)"
-          class="flex items-center justify-end gap-4 p-5 rounded-xl bg-raised border border-line hover:border-line-strong hover:bg-hovered/40 shadow-xs hover:shadow-md transition-all duration-300 group text-right cursor-pointer"
+          @pointerenter="prefetchLesson(navigation.next.id, true)"
+          class="flex items-center justify-end gap-2.5 lg:gap-4 p-3.5 lg:p-5 rounded-xl bg-raised border border-line hover:border-line-strong hover:bg-hovered/40 shadow-xs hover:shadow-md transition-all duration-300 group text-right cursor-pointer min-w-0"
         >
           <div class="overflow-hidden min-w-0">
-            <div class="text-xs font-mono font-bold text-ink-mute uppercase tracking-wider mb-1">Next Lesson</div>
-            <div class="font-display text-lg sm:text-xl font-bold text-ink group-hover:text-ink transition-colors truncate">
+            <div class="text-[10px] lg:text-xs font-mono font-bold text-ink-mute uppercase tracking-wider mb-0.5 lg:mb-1">
+              <span class="hidden lg:inline">Next Lesson</span>
+              <span class="lg:hidden">Next</span>
+            </div>
+            <div class="font-display text-sm lg:text-xl font-bold text-ink group-hover:text-ink transition-colors truncate">
               {{ navigation.next.title }}: {{ navigation.next.subtitle }}
             </div>
           </div>
-          <div class="w-11 h-11 rounded-xl bg-hovered border border-line flex items-center justify-center text-ink-mute group-hover:text-ink group-hover:border-line-strong transition-all duration-300 shrink-0">
-            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform">
+          <div class="w-8 h-8 lg:w-11 lg:h-11 rounded-xl bg-hovered border border-line flex items-center justify-center text-ink-mute group-hover:text-ink group-hover:border-line-strong transition-all duration-300 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-3.5 h-3.5 lg:w-4 lg:h-4 group-hover:translate-x-0.5 transition-transform">
               <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
             </svg>
           </div>
@@ -962,11 +1168,34 @@ onUnmounted(() => {
       </div>
     </main>
 
-    <!-- Completion Card：手动标记学完后的轻量提示，右下角滑入 -->
+    <!-- 移动端专属单手拇指控制栏 -->
+    <MobilePlayerDock
+      v-if="lessonData"
+      :is-playing="isPlaying"
+      :play-mode="playMode"
+      :playback-rate="playbackRate"
+      :progress-percent="audioProgressPercent"
+      @toggle-play="togglePlayFromControl"
+      @prev-segment="goPrevSegment"
+      @next-segment="goNextSegment"
+      @replay-segment="replayCurrentSegment"
+      @cycle-mode="cyclePlayMode"
+      @cycle-rate="cyclePlaybackRate"
+    />
+
+    <!-- 移动端零延迟内嵌查词抽屉 -->
+    <WordLookupSheet
+      :visible="lookupSheetVisible"
+      :word="lookupWord"
+      :entry="lookupEntry"
+      @close="lookupSheetVisible = false"
+    />
+
+    <!-- Completion Card：手动标记学完后的轻量提示 -->
     <Transition name="completion">
       <div
         v-if="showCompletionCard"
-        class="fixed bottom-6 right-6 z-40 w-72 rounded-xl bg-raised border border-line shadow-2xl p-5"
+        class="fixed bottom-24 lg:bottom-6 right-4 lg:right-6 z-40 w-72 max-w-[calc(100vw-2rem)] rounded-xl bg-raised border border-line shadow-2xl p-5"
       >
         <button
           @click="showCompletionCard = false"
@@ -1019,11 +1248,11 @@ onUnmounted(() => {
         <p class="text-sm font-bold text-ink-mute uppercase tracking-widest">Loading Lesson...</p>
       </div>
     </div>
-    <!-- 快捷键操作反馈 Toast（1秒后淡出） -->
+    <!-- 操作反馈 Toast（1秒后淡出） -->
     <Transition name="toast">
       <div
         v-if="showToastNotification"
-        class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex items-center gap-2 px-4 py-2 rounded-full bg-raised border border-line shadow-lg backdrop-blur-md"
+        class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex items-center gap-2 px-4 py-2 rounded-full bg-raised border border-line shadow-lg backdrop-blur-md whitespace-nowrap"
       >
         <span class="w-2 h-2 rounded-full bg-accent"></span>
         <span class="text-xs font-bold text-ink tracking-wide">{{ toastText }}</span>

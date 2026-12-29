@@ -3,6 +3,7 @@ import { ref, computed, watch, onUnmounted } from 'vue';
 import AudioPlayer from './AudioPlayer.vue';
 import LessonDownloadButton from './LessonDownloadButton.vue';
 import type { VideoSegment } from '../utils/videoExporter';
+import { unlockIOSAudio } from '../utils/iosAudio';
 
 /**
  * @author xiaobin
@@ -27,6 +28,7 @@ const progressBarRef = ref<HTMLElement | null>(null);
 const isDragging = ref(false);
 const isFocused = ref(false);
 const dragTime = ref(0);
+let activePointerId: number | null = null;
 
 const localCurrentTime = ref(0);
 const localDuration = ref(0);
@@ -64,39 +66,54 @@ const seekTo = (seconds: number) => {
   emit('timeupdate', clamped);
 };
 
-const calculateTimeFromEvent = (e: MouseEvent): number => {
+const calculateTimeFromClientX = (clientX: number): number => {
   if (!progressBarRef.value || !localDuration.value) return 0;
   const rect = progressBarRef.value.getBoundingClientRect();
   if (rect.width <= 0) return 0;
-  const fraction = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+  const fraction = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
   return fraction * localDuration.value;
 };
 
-const onMouseMove = (e: MouseEvent) => {
+const onPointerMove = (e: PointerEvent) => {
   if (!isDragging.value || !localDuration.value) return;
-  dragTime.value = calculateTimeFromEvent(e);
+  if (activePointerId !== null && e.pointerId !== activePointerId) return;
+  dragTime.value = calculateTimeFromClientX(e.clientX);
 };
 
-const onMouseUp = (e: MouseEvent) => {
+const finishPointerDrag = (e: PointerEvent) => {
   if (!isDragging.value) return;
-  window.removeEventListener('mousemove', onMouseMove);
-  window.removeEventListener('mouseup', onMouseUp);
-
-  const targetTime = calculateTimeFromEvent(e);
+  if (activePointerId !== null && e.pointerId !== activePointerId) return;
+  const targetTime = calculateTimeFromClientX(e.clientX);
   isDragging.value = false;
+  activePointerId = null;
+  try {
+    progressBarRef.value?.releasePointerCapture(e.pointerId);
+  } catch {
+    // ignore
+  }
   seekTo(targetTime);
 };
 
-const onMouseDown = (e: MouseEvent) => {
-  if (e.button !== 0 || !localDuration.value) return;
+const onPointerDown = (e: PointerEvent) => {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (!localDuration.value) return;
+  unlockIOSAudio();
   e.preventDefault();
   progressBarRef.value?.focus();
 
   isDragging.value = true;
-  dragTime.value = calculateTimeFromEvent(e);
+  activePointerId = e.pointerId;
+  dragTime.value = calculateTimeFromClientX(e.clientX);
+  try {
+    progressBarRef.value?.setPointerCapture(e.pointerId);
+  } catch {
+    // ignore
+  }
+};
 
-  window.addEventListener('mousemove', onMouseMove);
-  window.addEventListener('mouseup', onMouseUp);
+const handleTogglePlay = () => {
+  unlockIOSAudio();
+  audioPlayerRef.value?.togglePlay();
 };
 
 const onKeyDown = (e: KeyboardEvent) => {
@@ -170,18 +187,17 @@ watch(() => props.currentClip?.src, () => {
 watch([localCurrentTime, localIsPlaying, () => props.playbackRate], syncVideo);
 
 onUnmounted(() => {
-  window.removeEventListener('mousemove', onMouseMove);
-  window.removeEventListener('mouseup', onMouseUp);
+  if (fadeTimer) clearTimeout(fadeTimer);
 });
 
-defineExpose({ audioPlayerRef });
+defineExpose({ audioPlayerRef, localDuration, localCurrentTime, progressPercent, seekTo });
 </script>
 
 <template>
   <div>
 
-    <!-- Movie Player Container -->
-    <div class="relative group rounded-xl overflow-hidden shadow-2xl shadow-zinc-300/40 ring-1 ring-black/5 bg-black aspect-[4/3] cursor-pointer">
+    <!-- Movie Player Container：桌面端保持 4:3，移动端采用 16:9 节省竖屏空间 -->
+    <div class="relative group rounded-xl overflow-hidden shadow-2xl shadow-zinc-300/40 ring-1 ring-black/5 bg-black aspect-[16/9] lg:aspect-[4/3] cursor-pointer">
 
       <!-- Scene Image：换图时新图盖在旧图上淡入，逐帧动画也靠它过渡 -->
       <img
@@ -189,12 +205,15 @@ defineExpose({ audioPlayerRef });
         :src="prevImage"
         alt=""
         aria-hidden="true"
+        decoding="async"
         class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
       />
       <img
         :key="currentImage"
         :src="currentImage"
         :alt="lessonTitle"
+        decoding="async"
+        fetchpriority="high"
         class="absolute inset-0 w-full h-full object-cover transition-[transform,opacity] duration-300 group-hover:scale-[1.02]"
         :class="imageLoaded ? 'opacity-100' : 'opacity-0'"
         @load="onImageLoad"
@@ -218,31 +237,31 @@ defineExpose({ audioPlayerRef });
 
       <!-- Center Play/Pause Button -->
       <button
-        @click="audioPlayerRef?.togglePlay()"
+        @click="handleTogglePlay"
         aria-label="播放或暂停"
         class="absolute inset-0 flex items-center justify-center transition-opacity duration-200 cursor-pointer focus-visible:outline-none group/centerbtn"
         :class="localIsPlaying ? 'opacity-0 hover:opacity-100 focus-visible:opacity-100' : 'opacity-100'"
       >
-        <div class="w-16 h-16 rounded-full bg-black/50 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:scale-110 active:scale-95 group-focus-visible/centerbtn:ring-2 group-focus-visible/centerbtn:ring-white group-focus-visible/centerbtn:ring-offset-2 group-focus-visible/centerbtn:ring-offset-black/60 transition-all duration-150 shadow-2xl">
-          <svg v-if="!localIsPlaying" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 ml-0.5">
+        <div class="w-14 h-14 lg:w-16 lg:h-16 rounded-full bg-black/50 backdrop-blur-sm border border-white/30 flex items-center justify-center text-white hover:scale-110 active:scale-95 group-focus-visible/centerbtn:ring-2 group-focus-visible/centerbtn:ring-white group-focus-visible/centerbtn:ring-offset-2 group-focus-visible/centerbtn:ring-offset-black/60 transition-all duration-150 shadow-2xl">
+          <svg v-if="!localIsPlaying" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 lg:w-7 lg:h-7 ml-0.5">
             <path fill-rule="evenodd" d="M4.5 5.653c0-1.426 1.529-2.33 2.779-1.643l11.54 6.348c1.295.712 1.295 2.573 0 3.285L7.28 19.991c-1.25.687-2.779-.217-2.779-1.643V5.653z" clip-rule="evenodd" />
           </svg>
-          <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
+          <svg v-else xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 lg:w-7 lg:h-7">
             <path fill-rule="evenodd" d="M6.75 5.25a.75.75 0 01.75-.75H9a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H7.5a.75.75 0 01-.75-.75V5.25zm7.5 0A.75.75 0 0115 4.5h1.5a.75.75 0 01.75.75v13.5a.75.75 0 01-.75.75H15a.75.75 0 01-.75-.75V5.25z" clip-rule="evenodd" />
           </svg>
         </div>
       </button>
 
-      <!-- Bottom Controls Overlay -->
+      <!-- Bottom Controls Overlay：移动端始终显示进度条以便随时拖拽，桌面端保留悬停显隐 -->
       <div
-        class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pt-14 px-4 pb-4 transition-opacity duration-300 pointer-events-none"
+        class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pt-10 lg:pt-14 px-3.5 lg:px-4 pb-3 lg:pb-4 transition-opacity duration-300 pointer-events-none"
         :class="[
           (localIsPlaying && !isFocused && !isDragging)
-            ? 'opacity-0 group-hover:opacity-100 focus-within:opacity-100'
+            ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100 focus-within:opacity-100'
             : 'opacity-100'
         ]"
       >
-        <!-- Progress Bar (Slider) -->
+        <!-- Progress Bar (Slider)：Pointer Events 支持 iPhone 触屏丝滑拖拽 -->
         <div
           ref="progressBarRef"
           role="slider"
@@ -252,8 +271,11 @@ defineExpose({ audioPlayerRef });
           :aria-valuemax="localDuration ? Math.floor(localDuration) : 0"
           :aria-valuenow="localDuration ? Math.floor(displayTime) : 0"
           :aria-valuetext="`${formatTime(displayTime)} / ${formatTime(localDuration)}`"
-          class="h-1 bg-white/30 rounded-full cursor-pointer mb-3 hover:h-1.5 focus-visible:h-1.5 transition-all duration-150 pointer-events-auto relative group/bar select-none before:absolute before:-top-3.5 before:-bottom-3.5 before:left-0 before:right-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/60"
-          @mousedown="onMouseDown"
+          class="h-1.5 lg:h-1 bg-white/30 rounded-full cursor-pointer mb-2.5 lg:mb-3 hover:h-1.5 focus-visible:h-1.5 transition-all duration-150 pointer-events-auto relative group/bar select-none touch-none before:absolute before:-top-4 before:-bottom-4 before:left-0 before:right-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/60"
+          @pointerdown="onPointerDown"
+          @pointermove="onPointerMove"
+          @pointerup="finishPointerDrag"
+          @pointercancel="finishPointerDrag"
           @keydown="onKeyDown"
           @focus="isFocused = true"
           @blur="isFocused = false"
@@ -280,7 +302,7 @@ defineExpose({ audioPlayerRef });
             :class="[
               (isDragging || isFocused)
                 ? 'opacity-100 scale-110'
-                : 'opacity-0 group-hover/bar:opacity-100'
+                : 'opacity-100 lg:opacity-0 lg:group-hover/bar:opacity-100'
             ]"
             :style="{ left: `calc(${progressPercent}% - 7px)` }"
           ></div>
@@ -288,9 +310,9 @@ defineExpose({ audioPlayerRef });
 
         <!-- Controls Row -->
         <div class="flex items-center justify-between text-white pointer-events-auto">
-          <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2.5 lg:gap-3">
             <button
-              @click="audioPlayerRef?.togglePlay()"
+              @click="handleTogglePlay"
               aria-label="播放或暂停"
               class="w-8 h-8 rounded-full flex items-center justify-center text-white hover:bg-white/20 active:scale-90 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
@@ -312,7 +334,7 @@ defineExpose({ audioPlayerRef });
               <div class="w-0.5 bg-btn animate-[waveBar_1.2s_ease-in-out_infinite]"></div>
               <div class="w-0.5 bg-btn animate-[waveBar_1s_ease-in-out_infinite]"></div>
             </div>
-            <span class="text-[10px] font-bold text-white/50 uppercase tracking-wider">{{ lessonTitle }}</span>
+            <span class="text-[10px] font-bold text-white/50 uppercase tracking-wider truncate max-w-[140px] lg:max-w-none">{{ lessonTitle }}</span>
           </div>
         </div>
       </div>
@@ -326,34 +348,36 @@ defineExpose({ audioPlayerRef });
       </div>
 
       <!-- Top Badge -->
-      <div class="absolute top-4 left-4 pointer-events-none">
+      <div class="hidden lg:block absolute top-4 left-4 pointer-events-none">
         <div class="backdrop-blur-xl bg-black/40 px-3 py-1.5 rounded-full flex items-center gap-2">
           <div class="w-1.5 h-1.5 rounded-full bg-btn animate-pulse"></div>
           <span class="text-[10px] font-bold text-white uppercase tracking-wider">{{ lessonTitle }}</span>
         </div>
       </div>
 
-      <!-- Download Icon Overlay -->
-      <transition
-        enter-active-class="transition duration-300 ease-out"
-        enter-from-class="opacity-0 translate-y-2"
-        enter-to-class="opacity-100 translate-y-0"
-        leave-active-class="transition duration-200 ease-in"
-        leave-from-class="opacity-100"
-        leave-to-class="opacity-0"
-      >
-        <LessonDownloadButton
-          v-if="segments"
-          v-show="!localIsPlaying"
-          :title="lessonTitle"
-          :audio-src="audioSrc"
-          :segments="segments"
-          :icon-only="true"
-        />
-      </transition>
+      <!-- Download Icon Overlay (桌面端专属：iOS Canvas 录屏耗电且兼容受限) -->
+      <div class="hidden lg:block">
+        <transition
+          enter-active-class="transition duration-300 ease-out"
+          enter-from-class="opacity-0 translate-y-2"
+          enter-to-class="opacity-100 translate-y-0"
+          leave-active-class="transition duration-200 ease-in"
+          leave-from-class="opacity-100"
+          leave-to-class="opacity-0"
+        >
+          <LessonDownloadButton
+            v-if="segments"
+            v-show="!localIsPlaying"
+            :title="lessonTitle"
+            :audio-src="audioSrc"
+            :segments="segments"
+            :icon-only="true"
+          />
+        </transition>
+      </div>
 
       <!-- Glow Effect -->
-      <div class="absolute -inset-4 bg-gradient-to-r from-zinc-500/10 via-zinc-400/10 to-zinc-500/10 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-60 transition-opacity duration-700 -z-10 pointer-events-none"></div>
+      <div class="hidden lg:block absolute -inset-4 bg-gradient-to-r from-zinc-500/10 via-zinc-400/10 to-zinc-500/10 rounded-[2rem] blur-2xl opacity-0 group-hover:opacity-60 transition-opacity duration-700 -z-10 pointer-events-none"></div>
 
       <!-- Headless Audio Player (logic only) -->
       <AudioPlayer
@@ -370,8 +394,8 @@ defineExpose({ audioPlayerRef });
       />
     </div>
 
-    <!-- Keyboard Shortcuts: 压缩成一行小字，把左栏空间让给语法地图 -->
-    <div class="mt-5 pt-4 border-t border-line flex items-center flex-wrap gap-x-4 gap-y-1.5 text-[10px] font-bold text-ink-mute">
+    <!-- Keyboard Shortcuts: 仅桌面端展示 -->
+    <div class="hidden lg:flex mt-5 pt-4 border-t border-line items-center flex-wrap gap-x-4 gap-y-1.5 text-[10px] font-bold text-ink-mute">
       <span class="flex items-center gap-1.5">
         <kbd class="px-1.5 py-0.5 rounded border border-line bg-raised text-[9px] font-black text-ink-soft shadow-sm">Space</kbd>
         播放/暂停

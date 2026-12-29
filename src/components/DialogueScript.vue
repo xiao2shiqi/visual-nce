@@ -27,7 +27,8 @@ const emit = defineEmits([
   'update:playbackRate',
   'update:showTranslation',
   'update:blindMode',
-  'segmentClick'
+  'segmentClick',
+  'wordClick'
 ]);
 
 const handlePlayButtonClick = (s: Segment, event: Event) => {
@@ -98,9 +99,16 @@ const getSpeakerColorClass = (speaker: string): string => {
 
 const copiedId = ref<string | null>(null);
 
-// 把句子切成「单词 / 非单词」token，单词渲染成可点击查词的 span
-const tokenize = (text: string) =>
-  text.split(/([A-Za-z]+(?:[’'-][A-Za-z]+)*)/g).filter(t => t !== '');
+// 缓存每句分词结果，避免播放高亮切换时重复正则切分整篇课文
+const tokenCache = new Map<string, string[]>();
+const tokenize = (text: string): string[] => {
+  const cached = tokenCache.get(text);
+  if (cached) return cached;
+  const tokens = text.split(/([A-Za-z]+(?:[’'-][A-Za-z]+)*)/g).filter(t => t !== '');
+  if (tokenCache.size > 500) tokenCache.clear();
+  tokenCache.set(text, tokens);
+  return tokens;
+};
 
 const isWordToken = (t: string) => /^[A-Za-z]/.test(t);
 
@@ -108,6 +116,11 @@ const handleWordClick = (s: Segment, token: string, e: Event) => {
   // 盲听遮罩下不查词，让点击冒泡到外层做揭示
   if (isMasked(s)) return;
   e.stopPropagation();
+  // 移动端或 iOS PWA 下弹内嵌释义抽屉（<1ms 且不跳出全屏 PWA）；桌面端保持原有欧路词典直达
+  if (window.innerWidth < 1024 || window.matchMedia('(display-mode: standalone)').matches) {
+    emit('wordClick', token);
+    return;
+  }
   lookupEudic(token);
 };
 
@@ -363,16 +376,17 @@ defineExpose({
 
 <template>
   <div>
-    <!-- Section Title & Controls: 单行布局，高频的播放模式用分段控件，低频设置降级为小图标 -->
-    <div class="flex flex-row items-center justify-between gap-3 mb-4">
+    <!-- Section Title & Controls: 桌面端单行布局不变；移动端精简不溢出 -->
+    <div class="flex flex-wrap lg:flex-nowrap items-center justify-between gap-2 lg:gap-3 mb-3 lg:mb-4">
       <div class="flex items-baseline gap-2 whitespace-nowrap min-w-0">
-        <h2 class="text-sm font-bold text-ink uppercase tracking-wide">Dialogue Script</h2>
-        <span class="text-[11px] text-ink-mute font-medium truncate">点击单词查欧路词典</span>
+        <h2 class="text-xs lg:text-sm font-bold text-ink uppercase tracking-wide">Dialogue Script</h2>
+        <span class="hidden lg:inline text-[11px] text-ink-mute font-medium truncate">点击单词查欧路词典</span>
+        <span class="lg:hidden text-[11px] text-ink-mute font-medium truncate">点词查释义</span>
       </div>
 
-      <div class="flex items-center gap-2">
-        <!-- Play Mode Toggle (高频操作，保留分段控件) -->
-        <div class="flex items-center bg-hovered p-0.5 rounded-md border border-line">
+      <div class="flex items-center gap-1.5 lg:gap-2">
+        <!-- Play Mode Toggle (桌面端保留完整分段控件；移动端在底部 Dock 快速切换，此处也保留紧凑入口) -->
+        <div class="hidden lg:flex items-center bg-hovered p-0.5 rounded-md border border-line">
           <button
             @click="emit('update:playMode', 'continuous')"
             class="px-2.5 py-1.5 text-xs font-bold rounded-md transition-all duration-150 cursor-pointer active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
@@ -404,13 +418,13 @@ defineExpose({
           </button>
         </div>
 
-        <div class="w-px h-5 bg-line-strong"></div>
+        <div class="hidden lg:block w-px h-5 bg-line-strong"></div>
 
-        <!-- Blind Listening (低频设置，图标按钮) -->
+        <!-- Blind Listening -->
         <button
           @click="emit('update:blindMode', !blindMode)"
-          class="w-8 h-8 rounded-md flex items-center justify-center transition-all duration-150 cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-          :class="blindMode ? 'bg-hovered text-ink' : 'text-ink-soft hover:text-ink hover:bg-hovered'"
+          class="w-9 h-9 lg:w-8 lg:h-8 rounded-md flex items-center justify-center transition-all duration-150 cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          :class="blindMode ? 'bg-hovered text-ink border border-line lg:border-0' : 'text-ink-soft hover:text-ink hover:bg-hovered'"
           title="盲听模式：隐藏字幕，先听后看；点击句子文字可单独揭示"
           aria-label="盲听模式"
         >
@@ -423,11 +437,11 @@ defineExpose({
           </svg>
         </button>
 
-        <!-- Speed Selector (低频设置，无边框下拉) -->
+        <!-- Speed Selector (桌面端显示，移动端由底部 Dock 切换) -->
         <select
           :value="playbackRate"
           @change="(e) => emit('update:playbackRate', parseFloat((e.target as HTMLSelectElement).value))"
-          class="appearance-none bg-transparent h-8 px-2 min-w-[36px] text-xs font-bold text-ink-soft hover:text-ink rounded-md hover:bg-hovered active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          class="hidden lg:block appearance-none bg-transparent h-8 px-2 min-w-[36px] text-xs font-bold text-ink-soft hover:text-ink rounded-md hover:bg-hovered active:scale-95 transition-all duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
           title="播放速度"
           aria-label="播放速度"
         >
@@ -436,11 +450,11 @@ defineExpose({
           </option>
         </select>
 
-        <!-- Translation Toggle (低频设置，图标按钮) -->
+        <!-- Translation Toggle -->
         <button
           @click="emit('update:showTranslation', !showTranslation)"
-          class="w-8 h-8 rounded-md flex items-center justify-center text-xs font-bold transition-all duration-150 cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-          :class="showTranslation ? 'bg-hovered text-ink' : 'text-ink-soft hover:text-ink hover:bg-hovered'"
+          class="w-9 h-9 lg:w-8 lg:h-8 rounded-md flex items-center justify-center text-xs font-bold transition-all duration-150 cursor-pointer active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+          :class="showTranslation ? 'bg-hovered text-ink border border-line lg:border-0' : 'text-ink-soft hover:text-ink hover:bg-hovered'"
           title="显示中文译文"
           aria-label="显示中文译文"
         >
@@ -449,20 +463,20 @@ defineExpose({
       </div>
     </div>
 
-    <!-- Script Cards Container -->
+    <!-- Script Cards Container：桌面端保持 620px 内部滚动；移动端走自然文档流，彻底避免 iOS 双重滚动冲突 -->
     <div class="relative">
-      <div 
+      <div
         ref="scrollContainerRef"
-        class="max-h-[620px] overflow-y-auto px-1.5 py-1 pr-3.5 -mr-3.5 space-y-2.5"
+        class="lg:max-h-[620px] lg:overflow-y-auto px-0.5 lg:px-1.5 py-1 lg:pr-3.5 lg:-mr-3.5 space-y-2.5"
       >
-        <div 
-          v-for="s in segments" 
+        <div
+          v-for="s in segments"
           :key="s.id"
           :id="`segment-${s.id}`"
           tabindex="0"
           role="button"
           :aria-label="`播放台词：${s.text}`"
-          class="script-card group relative cursor-pointer focus-visible:outline-none"
+          class="cv-segment script-card group relative cursor-pointer focus-visible:outline-none"
           @click="handleCardClick(s)"
           @keydown.enter.prevent="handleCardClick(s)"
         >

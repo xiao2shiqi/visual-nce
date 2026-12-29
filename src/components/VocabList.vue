@@ -15,7 +15,7 @@ const props = defineProps<{
 }>();
 
 const emit = defineEmits<{
-  (e: 'loaded', count: number): void;
+  (e: 'loaded', count: number, words?: VocabWord[]): void;
   (e: 'next'): void;
 }>();
 
@@ -31,7 +31,7 @@ const loadVocab = async (id: string) => {
   revealedSet.value = new Set();
   const loader = vocabModules[`../data/vocab/${id}.json`];
   if (!loader) {
-    emit('loaded', 0);
+    emit('loaded', 0, []);
     return;
   }
   const mod = (await loader()) as any;
@@ -39,9 +39,9 @@ const loadVocab = async (id: string) => {
   if (data?.official && Array.isArray(data.words)) {
     isOfficial.value = true;
     words.value = data.words;
-    emit('loaded', data.words.length);
+    emit('loaded', data.words.length, data.words);
   } else {
-    emit('loaded', 0);
+    emit('loaded', 0, []);
   }
 };
 
