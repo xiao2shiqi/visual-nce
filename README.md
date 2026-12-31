@@ -23,7 +23,7 @@
 
 ## 🚀 Live Demo
 
-**[Start your healing learning journey](https://nce.xiao27.com/)**
+**[Start your healing learning journey](https://visual-nce.xiaobin-phoenix.workers.dev/)**
 
 ---
 

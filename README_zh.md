@@ -23,7 +23,7 @@
 
 ## 🚀 在线体验
 
-**[点击开启治愈学习之旅](https://nce.xiao27.com/)**
+**[点击开启治愈学习之旅](https://visual-nce.xiaobin-phoenix.workers.dev/)**
 
 ---
 
